@@ -1,7 +1,11 @@
-/** Admin Dashboard controller with live Chart.js visualizations and activity feed. */
+/** Admin Dashboard controller with token-driven Chart.js visualizations and accessible summaries. */
 (async () => {
   const user = await SC_NAV.initAppPage({ role: 'admin', activePage: 'dashboard', pageTitle: 'Admin Dashboard' });
   if (!user) return;
+
+  const rootStyles = getComputedStyle(document.documentElement);
+  const token = (name, fallback) => rootStyles.getPropertyValue(name).trim() || fallback;
+  const chartFont = { family: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif", size: 12 };
 
   try {
     const [stats, activity, notices] = await Promise.all([
@@ -21,10 +25,10 @@
     actBox.innerHTML = activity.length
       ? activity.map((a) => `
           <div class="sc-activity-item">
-            <span class="sc-activity-dot"></span>
+            <span class="sc-activity-dot" aria-hidden="true"></span>
             <div class="sc-min-w-0">
               <div class="small fw-semibold sc-break-words">${SC_COMMON.escapeHtml(a.title)}</div>
-              <div class="text-muted" style="font-size:0.75rem;">
+              <div class="sc-meta-text">
                 ${SC_COMMON.escapeHtml(a.type)} &bull; ${SC_COMMON.escapeHtml(a.meta)} &bull; ${SC_COMMON.formatDate(a.timestamp, true)}
               </div>
             </div>
@@ -36,14 +40,25 @@
           <div class="p-3 border-bottom d-flex justify-content-between align-items-start gap-2">
             <div class="sc-min-w-0">
               <div class="small fw-semibold sc-break-words">${SC_COMMON.escapeHtml(n.title)}</div>
-              <div class="text-muted" style="font-size:0.75rem;">${SC_COMMON.escapeHtml(n.category)} &bull; ${SC_COMMON.formatDate(n.published_at)}</div>
+              <div class="sc-meta-text">${SC_COMMON.escapeHtml(n.category)} &bull; ${SC_COMMON.formatDate(n.published_at)}</div>
             </div>
             ${n.is_important ? '<span class="sc-badge sc-badge-danger">Important</span>' : ''}
           </div>`).join('')
       : SC_COMMON.emptyState('bi-megaphone', 'No notices yet');
 
-    // Render Chart.js charts if loaded
+    // Render token-driven accessible Chart.js visualizations
     if (window.Chart) {
+      const palette = [
+        token('--sc-chart-3', '#d97706'),
+        token('--sc-chart-2', '#0e7490'),
+        token('--sc-chart-4', '#2563eb'),
+        token('--sc-chart-1', '#1e3a5f'),
+        token('--sc-chart-5', '#059669'),
+        token('--sc-chart-6', '#dc2626')
+      ];
+      const gridColor = token('--sc-chart-grid', '#dde5ef');
+      const mutedText = token('--sc-text-muted', '#475569');
+
       const catLabels = Object.keys(stats.complaints_by_category || {});
       const catValues = Object.values(stats.complaints_by_category || {});
       const ctx1 = document.getElementById('complaintsCategoryChart');
@@ -55,15 +70,22 @@
             datasets: [{
               label: 'Complaints',
               data: catValues,
-              backgroundColor: '#2563eb',
-              borderRadius: 6
+              backgroundColor: token('--sc-chart-1', '#2563eb'),
+              borderRadius: 6,
+              maxBarThickness: 42
             }]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
-            scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+            plugins: {
+              legend: { display: false },
+              tooltip: { titleFont: chartFont, bodyFont: chartFont }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: mutedText, font: chartFont } },
+              y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: mutedText, precision: 0, font: chartFont } }
+            }
           }
         });
       }
@@ -71,6 +93,7 @@
       const stLabels = Object.keys(stats.complaints_by_status || {});
       const stValues = Object.values(stats.complaints_by_status || {});
       const ctx2 = document.getElementById('complaintsStatusChart');
+      const summaryEl = document.getElementById('complaints-status-summary');
       if (ctx2 && stLabels.length) {
         new Chart(ctx2, {
           type: 'doughnut',
@@ -78,15 +101,35 @@
             labels: stLabels,
             datasets: [{
               data: stValues,
-              backgroundColor: ['#f59e0b', '#0ea5e9', '#6366f1', '#2563eb', '#10b981', '#ef4444']
+              backgroundColor: palette.slice(0, stLabels.length),
+              borderColor: token('--sc-surface', '#ffffff'),
+              borderWidth: 2
             }]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: { legend: { position: 'bottom' } }
+            cutout: '62%',
+            plugins: {
+              legend: { display: false },
+              tooltip: { titleFont: chartFont, bodyFont: chartFont }
+            }
           }
         });
+
+        if (summaryEl) {
+          summaryEl.innerHTML = stLabels.map((label, idx) => `
+            <div class="sc-chart-legend-item">
+              <span class="d-inline-flex align-items-center gap-2 sc-min-w-0">
+                <span class="sc-chart-swatch" style="background:${palette[idx % palette.length]};" aria-hidden="true"></span>
+                <span class="text-truncate">${SC_COMMON.escapeHtml(label)}</span>
+              </span>
+              <strong class="sc-tabular text-dark">${SC_COMMON.escapeHtml(stValues[idx])}</strong>
+            </div>
+          `).join('');
+        }
+      } else if (summaryEl) {
+        summaryEl.classList.add('d-none');
       }
     }
   } catch (err) {

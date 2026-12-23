@@ -53,13 +53,13 @@ def _seed_database(db: Session) -> None:
         Department(
             name="Computer Science & Engineering",
             code="CSE",
-            hod_name="Dr. Subhashis Roy",
+            hod_name="Dr. Bikramjit Sarkar",
             description="Department of Computer Science & Engineering covering algorithms, networks, and data systems.",
         ),
         Department(
             name="Electronics & Communication Engineering",
             code="ECE",
-            hod_name="Dr. Arindam Mukherjee",
+            hod_name="Dr. Moumita Paul",
             description="Department of Electronics & Communication Engineering specializing in VLSI, IoT, and signal processing.",
         ),
         Department(

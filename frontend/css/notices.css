@@ -1,10 +1,10 @@
 /* Notice board styling */
 .sc-notice-item {
-  padding: 1.15rem 1.25rem;
+  padding: 1.05rem 1.25rem;
   border-bottom: 1px solid var(--sc-border);
   display: block;
   color: inherit;
-  transition: background var(--sc-transition);
+  transition: background-color var(--sc-transition);
 }
 
 .sc-notice-item:last-child {
@@ -12,13 +12,13 @@
 }
 
 .sc-notice-item:hover {
-  background: var(--sc-surface-muted);
+  background: var(--sc-surface-subtle);
   color: inherit;
 }
 
 .sc-notice-item.important {
   border-left: 4px solid var(--sc-danger);
-  background: #fffafa;
+  background: var(--sc-danger-tint);
 }
 
 .sc-filter-bar {

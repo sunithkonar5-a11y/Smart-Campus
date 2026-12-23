@@ -80,7 +80,7 @@
               </div>
               <h3 class="h6 fw-bold mb-1 sc-break-words">${SC_COMMON.escapeHtml(r.title)}</h3>
               <p class="small text-secondary mb-2 sc-break-words">${SC_COMMON.escapeHtml(r.description)}</p>
-              <div class="d-flex flex-wrap gap-2 text-muted" style="font-size:0.78rem;">
+              <div class="d-flex flex-wrap gap-2 sc-meta-text">
                 <span><i class="bi bi-building me-1"></i>${SC_COMMON.escapeHtml(r.department_name)}</span>
                 ${r.semester ? `<span>&bull; Semester ${r.semester}</span>` : ''}
                 ${r.venue ? `<span>&bull; ${SC_COMMON.escapeHtml(r.venue)}</span>` : ''}

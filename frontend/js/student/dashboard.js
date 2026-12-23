@@ -29,7 +29,7 @@
               <strong class="small sc-break-words">${SC_COMMON.escapeHtml(n.title)}</strong>
               ${n.is_important ? '<span class="sc-badge sc-badge-danger">Important</span>' : ''}
             </div>
-            <div class="text-muted" style="font-size:0.78rem;">
+            <div class="sc-meta-text">
               ${SC_COMMON.escapeHtml(n.category)} &bull; ${SC_COMMON.formatDate(n.published_at)}
             </div>
           </a>`).join('')
@@ -43,7 +43,7 @@
               <strong class="small sc-break-words">${SC_COMMON.escapeHtml(e.title)}</strong>
               <span class="sc-badge sc-badge-primary">${SC_COMMON.escapeHtml(e.category)}</span>
             </div>
-            <div class="text-muted mt-1" style="font-size:0.78rem;">
+            <div class="sc-meta-text mt-1">
               <i class="bi bi-calendar3 me-1"></i>${SC_COMMON.formatDate(e.event_date, true)} &bull;
               <i class="bi bi-geo-alt me-1"></i>${SC_COMMON.escapeHtml(e.venue)}
             </div>
@@ -56,7 +56,7 @@
           <div class="d-flex justify-content-between align-items-start gap-2 p-3 border-bottom">
             <div class="sc-min-w-0">
               <div class="fw-semibold small sc-break-words">${SC_COMMON.escapeHtml(r.title)}</div>
-              <div class="text-muted" style="font-size:0.76rem;">
+              <div class="sc-meta-text">
                 ${SC_COMMON.escapeHtml(r.subject_code || '')} ${r.time_slot ? `&bull; ${SC_COMMON.escapeHtml(r.time_slot)}` : ''}
               </div>
             </div>
@@ -70,7 +70,7 @@
           <a href="complaint-details.html?id=${c.id}" class="d-flex justify-content-between align-items-center gap-2 p-3 border-bottom text-decoration-none text-dark">
             <div class="sc-min-w-0">
               <div class="fw-semibold small text-truncate">${SC_COMMON.escapeHtml(c.title)}</div>
-              <div class="text-muted" style="font-size:0.76rem;">${SC_COMMON.escapeHtml(c.ticket_number)} &bull; ${SC_COMMON.escapeHtml(c.category)}</div>
+              <div class="sc-meta-text">${SC_COMMON.escapeHtml(c.ticket_number)} &bull; ${SC_COMMON.escapeHtml(c.category)}</div>
             </div>
             ${SC_COMMON.statusBadge(c.status)}
           </a>`).join('')

@@ -32,10 +32,10 @@ window.SC_NOTIFICATIONS = {
       <div class="sc-notif-item ${n.is_read ? '' : 'unread'}" data-id="${n.id}" data-link="${SC_COMMON.escapeHtml(n.link || '')}">
         <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
           <strong class="small sc-break-words">${SC_COMMON.escapeHtml(n.title)}</strong>
-          ${n.is_read ? '' : '<span class="badge bg-primary rounded-pill" style="font-size:0.62rem;">New</span>'}
+          ${n.is_read ? '' : '<span class="sc-badge sc-badge-primary">New</span>'}
         </div>
         <div class="small text-secondary mb-1 sc-break-words">${SC_COMMON.escapeHtml(n.message)}</div>
-        <div class="text-muted" style="font-size:0.74rem;">
+        <div class="sc-meta-text">
           ${SC_COMMON.escapeHtml(n.category)} &bull; ${SC_COMMON.formatDate(n.created_at, true)}
         </div>
       </div>

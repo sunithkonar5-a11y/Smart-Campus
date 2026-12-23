@@ -56,23 +56,22 @@
 }
 
 .sc-footer {
-  background: #0f172a;
-  color: #cbd5e1;
+  background: var(--sc-sidebar-bg);
+  color: var(--sc-sidebar-text);
   padding: 3rem 0 1.5rem;
   margin-top: auto;
 }
 
 .sc-footer h6 {
   color: #ffffff;
-  font-size: 0.9rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-size: var(--sc-text-sm);
+  font-weight: 700;
   margin-bottom: 1rem;
 }
 
 .sc-footer a {
-  color: #cbd5e1;
-  font-size: 0.92rem;
+  color: var(--sc-sidebar-text);
+  font-size: var(--sc-text-sm);
 }
 
 .sc-footer a:hover {
@@ -81,9 +80,9 @@
 }
 
 .sc-footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid var(--sc-sidebar-border);
   margin-top: 2rem;
   padding-top: 1.25rem;
-  font-size: 0.85rem;
-  color: #94a3b8;
+  font-size: var(--sc-text-xs);
+  color: var(--sc-sidebar-muted);
 }

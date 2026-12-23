@@ -73,7 +73,7 @@
                     Priority: <strong>${SC_COMMON.escapeHtml(c.priority)}</strong> &bull;
                     Submitted: ${SC_COMMON.formatDate(c.created_at, true)}
                   </div>
-                  <p class="text-secondary sc-break-words mb-3" style="white-space:pre-line;">${SC_COMMON.escapeHtml(c.description)}</p>
+                  <p class="text-secondary sc-break-words sc-prose mb-3">${SC_COMMON.escapeHtml(c.description)}</p>
                   <div class="small text-muted">
                     Assigned to: <strong>${SC_COMMON.escapeHtml(c.assigned_to_name || 'Awaiting assignment')}</strong>
                   </div>
@@ -106,10 +106,10 @@
                         <div class="sc-timeline-card">
                           <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
                             <strong class="small">${SC_COMMON.escapeHtml(u.status)}</strong>
-                            <span class="text-muted" style="font-size:0.72rem;">${SC_COMMON.formatDate(u.created_at, true)}</span>
+                            <span class="sc-meta-text">${SC_COMMON.formatDate(u.created_at, true)}</span>
                           </div>
                           <div class="small text-secondary sc-break-words mb-1">${SC_COMMON.escapeHtml(u.comment)}</div>
-                          <div class="text-muted" style="font-size:0.74rem;">By ${SC_COMMON.escapeHtml(u.updated_by_name)}</div>
+                          <div class="sc-meta-text">By ${SC_COMMON.escapeHtml(u.updated_by_name)}</div>
                         </div>
                       </div>`).join('')}
                   </div>

@@ -31,7 +31,7 @@
               Published by <strong>${SC_COMMON.escapeHtml(n.publisher_name)}</strong> &bull;
               ${SC_COMMON.formatDate(n.published_at, true)}
             </div>
-            <div class="text-secondary sc-break-words" style="white-space:pre-line; line-height:1.7;">${SC_COMMON.escapeHtml(n.description)}</div>
+            <div class="text-secondary sc-break-words sc-prose">${SC_COMMON.escapeHtml(n.description)}</div>
             ${n.has_attachment ? `
               <div class="mt-4 pt-3 border-top">
                 <button type="button" id="download-att-btn" class="btn btn-sc-outline btn-sm">
@@ -91,7 +91,7 @@
             </div>
           </div>
           <p class="small text-secondary mb-2 sc-break-words">${SC_COMMON.escapeHtml(n.description.slice(0, 180))}${n.description.length > 180 ? '...' : ''}</p>
-          <div class="d-flex flex-wrap gap-3 text-muted" style="font-size:0.78rem;">
+          <div class="d-flex flex-wrap gap-3 sc-meta-text">
             <span><i class="bi bi-person me-1"></i>${SC_COMMON.escapeHtml(n.publisher_name)}</span>
             <span><i class="bi bi-building me-1"></i>${SC_COMMON.escapeHtml(n.department_name)}</span>
             <span><i class="bi bi-clock me-1"></i>${SC_COMMON.formatDate(n.published_at)}</span>

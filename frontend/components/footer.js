@@ -31,7 +31,7 @@ window.SC_FOOTER = {
                 <img src="${prefix}assets/images/logo.svg" alt="SmartCampus Logo">
                 <span>SmartCampus</span>
               </a>
-              <p class="small mb-2" style="max-width:360px;">
+              <p class="small mb-2 sc-section-lead">
                 One Campus. One Platform. Smarter Experiences. Centralized digital campus communication
                 and verified AI assistance for JIS College of Engineering.
               </p>
