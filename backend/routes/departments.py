@@ -2,10 +2,9 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
-from typing import Any, Dict
+from typing import Any, Dict, List
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import desc
 from sqlalchemy.orm import Session
 
 from backend.config import settings
@@ -112,9 +111,11 @@ def get_system_settings(
     _admin: User = Depends(require_roles([UserRole.ADMIN])),
 ):
     rows = db.query(SystemSetting).order_by(SystemSetting.key.asc()).all()
-    data = {r.key: r.value for r in rows}
-    data["ai_configured"] = "true" if settings.GEMINI_API_KEY else "false"
-    data["ai_model"] = settings.GEMINI_MODEL
+    data: Dict[str, str] = {}
+    for r in rows:
+        data[r.key] = r.value
+    data["ai_configured"] = "true" if settings.GROQ_API_KEY else "false"
+    data["ai_model"] = settings.GROQ_MODEL
     data["database_engine"] = "PostgreSQL" if "postgresql" in settings.DATABASE_URL else "SQLite"
     return data
 
@@ -129,14 +130,14 @@ def update_system_settings(
     for key, value in payload.items():
         if key in readonly_keys:
             continue
-        clean_key = str(key).strip()[:80]
+        clean_key = key.strip()[:80]
         if not clean_key:
             continue
         setting = db.query(SystemSetting).filter(SystemSetting.key == clean_key).first()
         if setting:
-            setting.value = str(value).strip()
+            setting.value = value.strip()
         else:
-            db.add(SystemSetting(key=clean_key, value=str(value).strip()))
+            db.add(SystemSetting(key=clean_key, value=value.strip()))
     db.commit()
     return {"message": "System settings updated successfully."}
 
@@ -248,15 +249,15 @@ def recent_activity(
     _admin: User = Depends(require_roles([UserRole.ADMIN])),
 ):
     """Recent administrative activity feed derived from actual database records."""
-    activities = []
-    for n in db.query(Notice).order_by(desc(Notice.published_at)).limit(4).all():
+    activities: List[Dict[str, Any]] = []
+    for n in db.query(Notice).order_by(Notice.published_at.desc()).limit(4).all():
         activities.append({
             "type": "Notice",
             "title": n.title,
             "meta": f"{n.category} • {n.publisher.full_name if n.publisher else 'Admin'}",
             "timestamp": n.published_at,
         })
-    for c in db.query(Complaint).order_by(desc(Complaint.created_at)).limit(4).all():
+    for c in db.query(Complaint).order_by(Complaint.created_at.desc()).limit(4).all():
         st = c.status.value if hasattr(c.status, "value") else str(c.status)
         activities.append({
             "type": "Complaint",
@@ -264,7 +265,7 @@ def recent_activity(
             "meta": f"{st} • {c.category}",
             "timestamp": c.created_at,
         })
-    for e in db.query(Event).order_by(desc(Event.created_at)).limit(3).all():
+    for e in db.query(Event).order_by(Event.created_at.desc()).limit(3).all():
         activities.append({
             "type": "Event",
             "title": e.title,

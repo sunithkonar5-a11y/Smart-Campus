@@ -17,9 +17,9 @@
       document.getElementById('set-phone').value = s.support_phone || '';
       document.getElementById('set-address').value = s.campus_address || '';
       document.getElementById('set-db').textContent = s.database_engine || 'SQLite';
-      document.getElementById('set-ai-model').textContent = s.ai_model || 'gemini-2.0-flash';
+      document.getElementById('set-ai-model').textContent = s.ai_model || 'openai/gpt-oss-120b';
       document.getElementById('set-ai-status').innerHTML = s.ai_configured === 'true'
-        ? '<span class="sc-badge sc-badge-success">Gemini API Key Configured</span>'
+        ? '<span class="sc-badge sc-badge-success">Groq API Key Configured</span>'
         : '<span class="sc-badge sc-badge-warning">Running Verified DB Fallback Mode</span>';
     } catch (err) {
       SC_COMMON.toast(err.message, 'error');

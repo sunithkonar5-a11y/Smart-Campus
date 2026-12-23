@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Info | Admin | SmartCampus</title>
+  <meta name="description" content="Add, edit, and delete verified college information facts used by the SmartCampus AI assistant.">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="sc-app-shell">
+    <div id="sc-sidebar-slot"></div>
+    <div class="sc-main-wrap">
+      <div id="sc-navbar-slot"></div>
+      <main class="sc-content">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+          <p class="small text-muted mb-0">
+            Manage verified facts about JIS College of Engineering. The AI assistant uses these records directly.
+          </p>
+          <button type="button" id="add-info-btn" class="btn btn-sc-primary btn-sm">
+            <i class="bi bi-plus-lg me-1"></i>Add College Info
+          </button>
+        </div>
+
+        <div id="college-info-alert"></div>
+
+        <div class="sc-card">
+          <div class="sc-card-header">
+            <h2 class="h6 fw-bold">Verified College Facts</h2>
+            <span id="college-info-count" class="small text-muted">Loading...</span>
+          </div>
+          <div id="college-info-wrap"></div>
+        </div>
+      </main>
+      <div id="sc-footer-slot"></div>
+    </div>
+  </div>
+
+  <!-- Bootstrap modal shared for both Add and Edit operations -->
+  <div class="modal fade" id="collegeInfoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <form class="modal-content" id="college-info-form">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="college-info-modal-title">Add College Info</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body d-grid gap-3">
+          <input type="hidden" id="info-id">
+          <div>
+            <label for="info-topic" class="form-label small fw-semibold">Topic *</label>
+            <input type="text" id="info-topic" class="form-control" required minlength="2" maxlength="120" placeholder="Example: Principal">
+          </div>
+          <div>
+            <label for="info-details" class="form-label small fw-semibold">Details *</label>
+            <textarea id="info-details" class="form-control" rows="4" required minlength="2" placeholder="Enter the verified official fact text"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" id="info-save-btn" class="btn btn-sc-primary">Save Fact</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../components/sidebar.js"></script>
+  <script src="../components/navbar.js"></script>
+  <script src="../components/notification-panel.js"></script>
+  <script src="../components/modal.js"></script>
+  <script src="../components/footer.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/admin/college-info.js"></script>
+</body>
+</html>

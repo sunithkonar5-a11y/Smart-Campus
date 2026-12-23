@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from sqlalchemy import create_engine, event
 from sqlalchemy.engine import Engine
-from sqlalchemy.orm import declarative_base, sessionmaker
+from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 from backend.config import settings
 
@@ -29,7 +29,10 @@ def _set_sqlite_pragma(dbapi_connection, _connection_record) -> None:
 
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine, future=True)
-Base = declarative_base()
+
+
+class Base(DeclarativeBase):
+    """Typed SQLAlchemy 2.0 declarative base for all SmartCampus ORM models."""
 
 
 def get_db():

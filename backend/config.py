@@ -69,8 +69,9 @@ class Settings:
         )
         self.CORS_ORIGINS: List[str] = [o.strip() for o in origins.split(",") if o.strip()]
 
-        self.GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "").strip()
-        self.GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-2.0-flash").strip()
+        # Groq API settings (stored strictly on the server via backend/.env).
+        self.GROQ_API_KEY: str = os.getenv("GROQ_API_KEY", "").strip()
+        self.GROQ_MODEL: str = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b").strip()
 
         self.MAX_UPLOAD_SIZE_MB: int = int(os.getenv("MAX_UPLOAD_SIZE_MB", "10"))
         self.MAX_UPLOAD_SIZE_BYTES: int = self.MAX_UPLOAD_SIZE_MB * 1024 * 1024
@@ -80,6 +81,13 @@ class Settings:
         )
         self.LOGIN_RATE_LIMIT_WINDOW_SECONDS: int = int(
             os.getenv("LOGIN_RATE_LIMIT_WINDOW_SECONDS", "300")
+        )
+        # Per-user rate limit for the AI assistant to prevent Groq credit/quota abuse.
+        self.ASSISTANT_RATE_LIMIT_MAX_REQUESTS: int = int(
+            os.getenv("ASSISTANT_RATE_LIMIT_MAX_REQUESTS", "20")
+        )
+        self.ASSISTANT_RATE_LIMIT_WINDOW_SECONDS: int = int(
+            os.getenv("ASSISTANT_RATE_LIMIT_WINDOW_SECONDS", "60")
         )
 
         self.ALLOWED_DOCUMENT_EXTENSIONS = {".pdf", ".docx", ".xlsx"}

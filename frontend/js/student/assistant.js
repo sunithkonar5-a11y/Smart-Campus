@@ -15,14 +15,28 @@
     const bubble = document.createElement('div');
     bubble.className = `sc-msg ${role}`;
     let html = `<div>${SC_COMMON.escapeHtml(text)}</div>`;
-    if (role === 'assistant' && sources.length > 0) {
+    const textLower = String(text || '').trim().toLowerCase();
+    const isUnavailable =
+      textLower.includes('not available in smartcampus') ||
+      (textLower.startsWith('sorry, no ') && textLower.includes('currently available') && textLower.includes('smartcampus'));
+    const hideSources = isUnavailable || mode === 'policy_guard' || mode === 'clarification' || mode === 'error';
+    if (role === 'assistant' && sources.length > 0 && !hideSources) {
       html += `<div class="sc-source-chips">${sources.map((s) => `
         <a class="sc-source-chip" href="${SC_COMMON.escapeHtml(s.link || '#')}">
           <i class="bi bi-link-45deg"></i>${SC_COMMON.escapeHtml(s.type)}: ${SC_COMMON.escapeHtml(s.title)}
         </a>`).join('')}</div>`;
     }
     if (role === 'assistant' && mode) {
-      const label = mode === 'gemini_verified' ? 'Gemini • Verified DB' : mode === 'policy_guard' ? 'Policy Guard' : 'Verified SmartCampus DB';
+      let label = 'Verified SmartCampus DB';
+      if (mode === 'groq_verified') {
+        label = 'Groq • Verified DB';
+      } else if (mode === 'policy_guard') {
+        label = 'Policy Guard';
+      } else if (mode === 'clarification') {
+        label = 'Clarification Needed';
+      } else if (mode === 'error') {
+        label = 'System Error';
+      }
       html += `<div class="text-muted mt-1" style="font-size:0.7rem;">${label}</div>`;
     }
     bubble.innerHTML = html;
@@ -34,7 +48,7 @@
     messagesEl.innerHTML = '';
     appendMessage(
       'assistant',
-      `Hello ${user.full_name.split(' ')[0]}! I am the SmartCampus AI Assistant. Ask me about notices, upcoming events, examination schedules, holidays, placement updates, or the status of your own complaints.`
+      `Hello ${user.full_name.split(' ')[0]}! I am the SmartCampus AI Assistant. Ask me about your profile, complaints and update history, attendance, marks, timetable, library books, courses, faculty, departments, notices, events, exams, holidays, sports results, or official college information.`
     );
   };
 
@@ -71,7 +85,8 @@
     try {
       const res = await SC_API.post('/assistant/ask', { question: q });
       typing.remove();
-      appendMessage('assistant', res.answer, res.sources || [], res.mode);
+      const replyText = res && res.answer ? res.answer : 'Sorry, this information is currently not available in SmartCampus.';
+      appendMessage('assistant', replyText, res.sources || [], res.mode);
     } catch (err) {
       typing.remove();
       appendMessage('assistant', `Unable to process your request right now: ${err.message}`);

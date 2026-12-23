@@ -205,7 +205,7 @@
             <h2 class="fw-bold mb-3">Accurate answers, never invented dates</h2>
             <p class="text-secondary mb-3">
               The SmartCampus AI Assistant retrieves verified records straight from the college database before
-              composing natural responses via Google Gemini API. Every answer includes source references and
+              composing natural responses via Groq API. Every answer includes source references and
               strictly protects private student complaint information.
             </p>
             <div class="d-flex flex-wrap gap-2 mb-4">
@@ -223,9 +223,9 @@
                 <strong class="small">SmartCampus AI Workflow</strong>
               </div>
               <ol class="small text-secondary d-grid gap-2 mb-0 ps-3">
-                <li>Question is classified into notices, exams, holidays, events, placements, or complaints.</li>
+                <li>Question is classified into college info, sports, notices, exams, holidays, events, placements, or complaints.</li>
                 <li>Backend retrieves only verified, role-authorized database records.</li>
-                <li>Controlled prompt grounds Google Gemini API strictly on those records.</li>
+                <li>Controlled prompt grounds Groq API strictly on those records.</li>
                 <li>Validator ensures unavailable data returns an honest fallback message with source links.</li>
               </ol>
             </div>

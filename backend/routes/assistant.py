@@ -1,7 +1,7 @@
 """AI Campus Assistant API routes."""
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
 from backend.ai.assistant_service import ask_campus_assistant, serialize_chat
@@ -10,6 +10,7 @@ from backend.dependencies import get_current_user
 from backend.models.assistant_chat import AssistantChat
 from backend.models.user import User
 from backend.schemas.assistant import AssistantAskRequest, AssistantChatOut
+from backend.security import check_assistant_rate_limit
 
 router = APIRouter(prefix="/api/assistant", tags=["AI Assistant"])
 
@@ -20,6 +21,13 @@ def ask_assistant(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
+    allowed, retry_after = check_assistant_rate_limit(current_user.id)
+    if not allowed:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail=f"Too many assistant requests. Please wait {retry_after} seconds before asking again.",
+            headers={"Retry-After": str(retry_after)},
+        )
     chat = ask_campus_assistant(db, current_user, payload.question)
     return serialize_chat(chat)
 

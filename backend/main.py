@@ -14,6 +14,7 @@ from sqlalchemy.orm import Session
 from backend.config import FRONTEND_DIR, settings
 from backend.database import SessionLocal, init_db
 from backend.models.academic import AcademicRecord
+from backend.models.campus_info import CollegeInfo
 from backend.models.complaint import Complaint, ComplaintStatus, ComplaintUpdate
 from backend.models.department import Department, SystemSetting
 from backend.models.event import Event
@@ -24,10 +25,12 @@ from backend.routes import (
     academics,
     assistant,
     auth,
+    campus_info,
     complaints,
     departments,
     documents,
     events,
+    lms,
     notices,
     notifications,
     users,
@@ -44,7 +47,7 @@ def _seed_database(db: Session) -> None:
         Department(
             name="Information Technology",
             code="IT",
-            hod_name="Dr. Ananya Chatterjee",
+            hod_name="Dr. Suparna Dasgupta",
             description="Department of Information Technology focusing on software engineering, cloud systems, and AI.",
         ),
         Department(
@@ -528,12 +531,57 @@ def _seed_database(db: Session) -> None:
     db.commit()
 
 
+# Exact verified facts supplied by the project owner from https://www.jiscollege.ac.in
+# (checked 23 December 2026). Do not add unverified facts here.
+VERIFIED_COLLEGE_INFO_FACTS = [
+    ("College name", "JIS College of Engineering (JISCE)"),
+    ("Established", "2000, by JIS Group"),
+    ("Founder", "Late Sardar Jodh Singh"),
+    ("Principal", "Prof. (Dr.) Partha Sarkar"),
+    ("Address", "Block A, Phase III, Kalyani, Nadia - 741235, West Bengal"),
+    ("Campus", "Green campus of 17+ acres"),
+    ("Autonomy", "Autonomous status from UGC in 2011"),
+    ("University", "Maulana Abul Kalam Azad University of Technology (MAKAUT)"),
+    ("Accreditation", "NAAC Grade A, AICTE approved, multiple NBA accredited programmes"),
+    ("Ranking", "NIRF 2025, Engineering, 201-300 band"),
+    ("Information centre", "033 2582 2138"),
+    ("Admission cell", "9432011490, 8100192404, 8697743363, 033 2580 8640, 033 2580 8560"),
+    ("Email", "info.jiscollege@jisgroup.org"),
+    ("Admission email", "admission.jisce@jisgroup.org"),
+    ("Website", "https://www.jiscollege.ac.in"),
+    ("B.Tech (intake)", "CSE 240, CSE-AIML 120, IT 120, ECE 120, CST 60, EE 60, ME 60, Agricultural 30, Biomedical 30, Civil 30"),
+    ("B.Tech lateral entry", "available in all the above branches"),
+    ("M.Tech", "CSE, VLSI and Embedded Systems, Electrical Devices and Power System, Mechanical"),
+    ("Other PG", "MBA, MCA"),
+    ("Other UG", "BBA, BBA (Digital Marketing), BBA (Hospital Management), BCA, BCA (AIML)"),
+    ("Diploma", "Electrical Engineering, Mechanical Engineering"),
+    ("Highest package shown on website", "9.5 LPA"),
+    ("Recruiters", "300+ top recruiters"),
+    ("Fee structure", "https://www.jiscollege.ac.in/pdf/JISCE_Fee%20Structure.pdf"),
+    ("Scholarships", "https://www.jiscollege.ac.in/scholarship.php"),
+    ("Library", "https://www.jiscollege.ac.in/library.php"),
+    ("Infrastructure", "https://www.jiscollege.ac.in/infrastructure.php"),
+    ("Academic calendar", "https://www.jiscollege.ac.in/academic-calendar.php"),
+]
+
+
+def seed_college_info(db: Session) -> None:
+    """Insert missing verified college_info rows without modifying or deleting existing data."""
+    # Only insert when the college_info table is completely empty so admin edits/deletes are respected.
+    if db.query(CollegeInfo).count() > 0:
+        return
+    for topic, details in VERIFIED_COLLEGE_INFO_FACTS:
+        db.add(CollegeInfo(topic=topic, details=details))
+    db.commit()
+
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     init_db()
     db = SessionLocal()
     try:
         _seed_database(db)
+        seed_college_info(db)
     finally:
         db.close()
     yield
@@ -565,6 +613,8 @@ app.include_router(academics.router)
 app.include_router(documents.router)
 app.include_router(notifications.router)
 app.include_router(assistant.router)
+app.include_router(campus_info.router)
+app.include_router(lms.router)
 
 
 @app.get("/api/health", tags=["Health"])
@@ -573,7 +623,7 @@ def health_check():
         "status": "ok",
         "app": settings.APP_NAME,
         "version": "1.0.0",
-        "ai_mode": "gemini_verified" if settings.GEMINI_API_KEY else "verified_db_fallback",
+        "ai_mode": "groq_verified" if settings.GROQ_API_KEY else "verified_db_fallback",
     }
 
 

@@ -48,6 +48,10 @@ Base URL: `/api` (Interactive OpenAPI docs at `/docs`)
 ## Notifications
 - `GET /api/notifications`, `PATCH /api/notifications/{id}/read`, `PATCH /api/notifications/read-all`
 
+## College Info & Sports Results (Admin Only)
+- `GET /api/college-info`, `POST /api/college-info`, `PATCH /api/college-info/{id}`, `DELETE /api/college-info/{id}`
+- `GET /api/sports-results`, `POST /api/sports-results`, `PATCH /api/sports-results/{id}`, `DELETE /api/sports-results/{id}`
+
 ## AI Assistant
-- `POST /api/assistant/ask` — Query verified campus database records via Gemini pipeline
+- `POST /api/assistant/ask` — Query verified campus database records via Groq pipeline (with DB fallback)
 - `GET /api/assistant/history`, `DELETE /api/assistant/history`

@@ -12,7 +12,7 @@ SmartCampus follows a clean **three-layer architecture**:
 2. **Backend Layer (`backend/`)**
    - FastAPI modular REST API (`routes/` -> `services/` -> `models/`)
    - Security middleware: bcrypt hashing, PyJWT signing & logout revocation, sliding-window login rate limiter, role enforcement dependencies, upload validation
-   - Verified AI pipeline (`ai/`): `query_classifier.py` -> `data_retriever.py` -> `prompt_templates.py` -> `gemini_client.py` -> `response_validator.py`
+   - Verified AI pipeline (`ai/`): `query_classifier.py` -> `data_retriever.py` -> `prompt_templates.py` -> `groq_client.py` -> `response_validator.py` (with DB-only fallback on error or HTTP 429 rate limit)
 
 3. **Database Layer (`database/`)**
    - SQLAlchemy ORM with foreign keys enabled on SQLite and drop-in PostgreSQL migration support

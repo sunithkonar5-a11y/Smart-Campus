@@ -12,7 +12,7 @@ if "SMARTCAMPUS_TEST_DB_SET" not in os.environ:
     _TMP_DIR = Path(tempfile.mkdtemp(prefix="smartcampus_test_"))
     _TEST_DB_PATH = _TMP_DIR / "test_smartcampus.db"
     os.environ["DATABASE_URL"] = f"sqlite:///{_TEST_DB_PATH.as_posix()}"
-    os.environ["GEMINI_API_KEY"] = ""
+    os.environ["GROQ_API_KEY"] = ""
     os.environ["SMARTCAMPUS_TEST_DB_SET"] = "1"
 
 from backend import models  # noqa: E402, F401
@@ -22,11 +22,13 @@ from backend.main import _seed_database, app  # noqa: E402
 
 @pytest.fixture(scope="session", autouse=True)
 def setup_test_db():
+    from backend.main import _seed_database, seed_college_info
     Base.metadata.drop_all(bind=engine)
     Base.metadata.create_all(bind=engine)
     db = SessionLocal()
     try:
         _seed_database(db)
+        seed_college_info(db)
     finally:
         db.close()
     yield

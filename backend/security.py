@@ -17,6 +17,10 @@ from backend.config import settings
 _rate_lock = threading.Lock()
 _login_attempts: Dict[str, Deque[float]] = defaultdict(deque)
 
+# Separate per-user sliding-window rate limiter for AI assistant requests.
+_assistant_rate_lock = threading.Lock()
+_assistant_requests: Dict[int, Deque[float]] = defaultdict(deque)
+
 # Token revocation set (logout support for stateless JWTs)
 _revoked_lock = threading.Lock()
 _revoked_tokens: set[str] = set()
@@ -100,3 +104,25 @@ def clear_failed_logins(key: str) -> None:
     """Clear failed login attempts after successful login."""
     with _rate_lock:
         _login_attempts.pop(key, None)
+
+
+def check_assistant_rate_limit(user_id: int) -> tuple[bool, int]:
+    """Allow at most ASSISTANT_RATE_LIMIT_MAX_REQUESTS per window for each user."""
+    now = time.monotonic()
+    window = settings.ASSISTANT_RATE_LIMIT_WINDOW_SECONDS
+    max_requests = settings.ASSISTANT_RATE_LIMIT_MAX_REQUESTS
+    with _assistant_rate_lock:
+        timestamps = _assistant_requests[user_id]
+        while timestamps and now - timestamps[0] > window:
+            timestamps.popleft()
+        if len(timestamps) >= max_requests:
+            retry_after = max(1, int(window - (now - timestamps[0])))
+            return False, retry_after
+        timestamps.append(now)
+        return True, 0
+
+
+def reset_assistant_rate_limits() -> None:
+    """Clear assistant rate limit counters (used by automated tests)."""
+    with _assistant_rate_lock:
+        _assistant_requests.clear()
