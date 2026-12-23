@@ -11,7 +11,7 @@
 .sc-card-header {
   padding: 0.9rem 1.25rem;
   border-bottom: 1px solid var(--sc-border);
-  background: var(--sc-grad-card-head);
+  background: var(--sc-surface-subtle);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -108,23 +108,22 @@
 .sc-badge-info    { background: var(--sc-info-soft); color: var(--sc-info-text); border: 1px solid var(--sc-info-border); }
 .sc-badge-neutral { background: var(--sc-surface-muted); color: var(--sc-text-secondary); border: 1px solid var(--sc-border); }
 
-/* Buttons (purposeful navy-to-blue gradient primary, crisp hairline outline) */
+/* Primary & outline buttons (calm solid navy, refined hover) */
 .btn-sc-primary {
-  background: var(--sc-grad-primary);
-  border: 1px solid transparent;
+  background: var(--sc-primary);
+  border: 1px solid var(--sc-primary);
   color: #ffffff;
   font-weight: 600;
   font-size: var(--sc-text-sm);
   border-radius: var(--sc-radius-sm);
   padding: 0.56rem 1.15rem;
-  box-shadow: 0 2px 6px rgba(30, 58, 95, 0.2);
-  transition: filter var(--sc-transition), box-shadow var(--sc-transition), transform var(--sc-transition);
+  transition: background-color var(--sc-transition), border-color var(--sc-transition), transform var(--sc-transition);
   cursor: pointer;
 }
 
 .btn-sc-primary:hover {
-  filter: brightness(1.08);
-  box-shadow: 0 4px 12px rgba(30, 58, 95, 0.26);
+  background: var(--sc-accent);
+  border-color: var(--sc-accent);
   color: #ffffff;
 }
 
@@ -445,6 +444,34 @@
   flex-shrink: 0;
 }
 
+/* Consistent clickable dashboard list rows */
+.sc-list-row {
+  display: block;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--sc-border);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--sc-transition);
+}
+
+.sc-list-row:last-child {
+  border-bottom: none;
+}
+
+.sc-list-row:hover {
+  background: var(--sc-surface-subtle);
+  color: inherit;
+}
+
+/* Mobile-comfortable action buttons in toolbars and tables */
+.sc-toolbar .btn-sm,
+.sc-table .btn-sm {
+  min-height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
 /* Nav pills (Events tabs etc.) */
 .nav-pills .nav-link {
   color: var(--sc-text-secondary);
@@ -455,6 +482,6 @@
 }
 
 .nav-pills .nav-link.active {
-  background: var(--sc-grad-primary);
+  background: var(--sc-primary);
   color: #ffffff;
 }

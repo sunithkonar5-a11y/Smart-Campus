@@ -32,7 +32,7 @@
 
     document.getElementById('fac-complaints').innerHTML = complaints.items.length
       ? complaints.items.map((c) => `
-          <a href="complaint-details.html?id=${c.id}" class="d-flex justify-content-between align-items-center gap-2 p-3 border-bottom text-decoration-none text-dark">
+          <a href="complaint-details.html?id=${c.id}" class="sc-list-row d-flex justify-content-between align-items-center gap-2">
             <div class="sc-min-w-0">
               <div class="fw-semibold small text-truncate">${SC_COMMON.escapeHtml(c.title)}</div>
               <div class="sc-meta-text">${SC_COMMON.escapeHtml(c.ticket_number)} &bull; ${SC_COMMON.escapeHtml(c.category)}</div>

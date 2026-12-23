@@ -38,7 +38,7 @@
     const eventBox = document.getElementById('dash-events');
     eventBox.innerHTML = events.items.length
       ? events.items.map((e) => `
-          <a href="event-details.html?id=${e.id}" class="d-block p-3 border-bottom text-decoration-none text-dark">
+          <a href="event-details.html?id=${e.id}" class="sc-list-row">
             <div class="d-flex justify-content-between align-items-start gap-2">
               <strong class="small sc-break-words">${SC_COMMON.escapeHtml(e.title)}</strong>
               <span class="sc-badge sc-badge-primary">${SC_COMMON.escapeHtml(e.category)}</span>
@@ -67,7 +67,7 @@
     const compBox = document.getElementById('dash-complaints');
     compBox.innerHTML = complaints.items.length
       ? complaints.items.map((c) => `
-          <a href="complaint-details.html?id=${c.id}" class="d-flex justify-content-between align-items-center gap-2 p-3 border-bottom text-decoration-none text-dark">
+          <a href="complaint-details.html?id=${c.id}" class="sc-list-row d-flex justify-content-between align-items-center gap-2">
             <div class="sc-min-w-0">
               <div class="fw-semibold small text-truncate">${SC_COMMON.escapeHtml(c.title)}</div>
               <div class="sc-meta-text">${SC_COMMON.escapeHtml(c.ticket_number)} &bull; ${SC_COMMON.escapeHtml(c.category)}</div>

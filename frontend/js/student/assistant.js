@@ -13,14 +13,6 @@
     messagesEl.scrollTop = messagesEl.scrollHeight;
   };
 
-  const modeLabel = (mode) => {
-    if (mode === 'groq_verified') return 'Groq • Verified DB';
-    if (mode === 'policy_guard') return 'Policy Guard';
-    if (mode === 'clarification') return 'Clarification Needed';
-    if (mode === 'error') return 'System Error';
-    return 'Verified SmartCampus DB';
-  };
-
   const copyAnswer = async (text, btnEl) => {
     try {
       await navigator.clipboard.writeText(text);
@@ -65,11 +57,6 @@
     if (role === 'assistant') {
       const footer = document.createElement('div');
       footer.className = 'sc-msg-footer';
-
-      const meta = document.createElement('span');
-      meta.className = 'sc-msg-meta';
-      meta.textContent = mode ? modeLabel(mode) : 'Verified SmartCampus DB';
-      footer.appendChild(meta);
 
       const copyBtn = document.createElement('button');
       copyBtn.type = 'button';
