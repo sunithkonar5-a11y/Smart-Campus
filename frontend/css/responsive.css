@@ -40,6 +40,11 @@
     display: none;
   }
 
+  .sc-toolbar .btn-sm,
+  .sc-table .btn-sm {
+    min-height: auto;
+  }
+
   .sc-main-wrap {
     padding-bottom: 0;
   }

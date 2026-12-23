@@ -108,6 +108,7 @@
   line-height: 1.55;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+  flex-shrink: 0;
 }
 
 .sc-msg.user {
@@ -131,12 +132,10 @@
 .sc-msg-footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 0.75rem;
   flex-wrap: wrap;
-  margin-top: 0.55rem;
-  padding-top: 0.45rem;
-  border-top: 1px solid var(--sc-border);
+  margin-top: 0.5rem;
 }
 
 .sc-msg-meta {
@@ -176,16 +175,23 @@
 
 .sc-source-chip {
   display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
+  align-items: flex-start;
+  gap: 0.35rem;
+  max-width: 100%;
   font-size: var(--sc-text-xs);
   font-weight: 600;
+  line-height: 1.35;
   background: var(--sc-accent-soft);
   color: var(--sc-primary);
   border: 1px solid var(--sc-accent-border);
-  padding: 0.25rem 0.65rem;
-  border-radius: var(--sc-radius-pill);
+  padding: 0.32rem 0.7rem;
+  border-radius: var(--sc-radius-md);
   transition: background-color var(--sc-transition), border-color var(--sc-transition);
+}
+
+.sc-source-chip i {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
 }
 
 .sc-source-chip:hover {
@@ -224,10 +230,15 @@
   flex-wrap: nowrap;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
   gap: 0.45rem;
   padding: 0.6rem 0.85rem;
   border-top: 1px solid var(--sc-border);
   background: var(--sc-surface);
+}
+
+.sc-chat-suggestions::-webkit-scrollbar {
+  display: none;
 }
 
 .sc-suggestion-btn {

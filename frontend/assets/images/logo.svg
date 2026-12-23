@@ -1,11 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="SmartCampus Logo">
   <defs>
     <linearGradient id="scGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1e3a8a"/>
-      <stop offset="100%" stop-color="#3b82f6"/>
+      <stop offset="0%" stop-color="#0b192c"/>
+      <stop offset="58%" stop-color="#1e3a5f"/>
+      <stop offset="100%" stop-color="#0e7490"/>
     </linearGradient>
   </defs>
   <rect width="48" height="48" rx="12" fill="url(#scGrad)"/>
   <path d="M24 11L7 19.5 24 28l13.5-6.7V31h3V19.5L24 11z" fill="#ffffff"/>
-  <path d="M13 24.5V33c0 2.4 4.9 5.5 11 5.5s11-3.1 11-5.5v-8.5L24 30l-11-5.5z" fill="#bfdbfe"/>
+  <path d="M13 24.5V33c0 2.4 4.9 5.5 11 5.5s11-3.1 11-5.5v-8.5L24 30l-11-5.5z" fill="#bae6fd"/>
 </svg>
