@@ -15,3 +15,5 @@ Database Engine: SQLite (`database/smartcampus.db`) using SQLAlchemy 2.x ORM (Po
 | `notifications` | Per-user notification inbox and read state | FK -> `users.id` |
 | `assistant_chats` | User AI assistant conversation history with JSON sources | FK -> `users.id` |
 | `system_settings` | Admin-configurable campus metadata | Unique `key` |
+| `college_info` | Verified college facts (`topic`, `details`, `updated_at`) used by the AI assistant | Unique `topic` |
+| `sports_results` | Campus sports match outcomes (`game`, `result`, `match_date`) used by the AI assistant | Indexed `match_date` |

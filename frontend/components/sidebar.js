@@ -30,6 +30,11 @@ window.SC_SIDEBAR = {
       { id: 'documents', label: 'Documents', href: 'documents.html', icon: 'bi-folder2-open' },
       { id: 'complaints', label: 'Complaints', href: 'complaints.html', icon: 'bi-shield-exclamation' },
       { id: 'departments', label: 'Departments', href: 'departments.html', icon: 'bi-building' },
+      { id: 'courses', label: 'Courses', href: 'courses.html', icon: 'bi-book' },
+      { id: 'timetables', label: 'Timetables', href: 'timetables.html', icon: 'bi-clock-history' },
+      { id: 'books', label: 'Library Books', href: 'books.html', icon: 'bi-journal-richtext' },
+      { id: 'college-info', label: 'College Info', href: 'college-info.html', icon: 'bi-info-circle' },
+      { id: 'sports-results', label: 'Sports Results', href: 'sports-results.html', icon: 'bi-trophy' },
       { id: 'settings', label: 'Settings', href: 'settings.html', icon: 'bi-gear' }
     ]
   },

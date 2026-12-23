@@ -17,7 +17,8 @@
    ```
    Edit `backend/.env` to set:
    - `SECRET_KEY`: a strong random secret for JWT signing
-   - `GEMINI_API_KEY`: your Google Gemini API key (never commit this file!)
+   - `GROQ_API_KEY`: your Groq API key (never commit this file!)
+   - `GROQ_MODEL`: defaults to `openai/gpt-oss-120b`
    - `DATABASE_URL`: leave empty for local SQLite or set a PostgreSQL connection string for production
 
 3. Start the server from the project root:

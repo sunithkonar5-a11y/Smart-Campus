@@ -13,7 +13,7 @@ SmartCampus is a centralized, role-based campus management and AI assistance web
 - **Frontend:** HTML5, CSS3, Vanilla JavaScript, Bootstrap 5, Bootstrap Icons, Chart.js
 - **Backend:** Python 3.13, FastAPI, SQLAlchemy, Pydantic, PyJWT, bcrypt, httpx
 - **Database:** SQLite (`database/smartcampus.db`, PostgreSQL-ready via `DATABASE_URL`)
-- **AI Integration:** Google Gemini API (server-side only, grounded strictly on structured database records — no RAG, no vector DB, no embeddings)
+- **AI Integration:** Groq API (`openai/gpt-oss-120b`, server-side only, grounded strictly on structured database records — no RAG, no vector DB, no embeddings)
 - **Testing:** Pytest
 
 ## Quick Start
@@ -24,7 +24,7 @@ pip install -r backend/requirements.txt
 
 # 2. (Optional) Configure environment variables
 cp backend/.env.example backend/.env
-# Add GEMINI_API_KEY in backend/.env to enable live Gemini phrasing
+# Add GROQ_API_KEY in backend/.env to enable live Groq phrasing
 
 # 3. Run the application (serves both API and frontend)
 uvicorn backend.main:app --reload

@@ -16,6 +16,6 @@
 - **FR-006 Events Management:** Upcoming and past events, venue, date/time, category filters, and CRUD controls.
 - **FR-007 Academic Information:** Academic calendar, exam schedules, holidays, semester info, and department filtering.
 - **FR-008 Complaint Management:** Unique ticket numbers, strict student privacy isolation, admin staff assignment, 6 complaint statuses, and timestamped progress history.
-- **FR-009 AI Campus Assistant:** Query classifier -> structured DB retriever -> controlled prompt -> Gemini API (with verified DB fallback when API key is unset) -> response validator -> source references.
+- **FR-009 AI Campus Assistant:** Query classifier -> structured DB retriever (including `college_info` and `sports_results`) -> controlled prompt -> Groq API (`openai/gpt-oss-120b`, low reasoning effort, DB fallback on error/rate limit) -> response validator -> source references.
 - **FR-010 Document Management:** Admin-only PDF/DOCX/XLSX uploads stored outside public directories with authorized download routes.
 - **FR-011 Notification System:** Role-specific and user-specific notifications with read/unread tracking and timestamps.
