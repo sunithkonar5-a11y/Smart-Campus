@@ -16,7 +16,7 @@
 
 .sc-timeline-item {
   position: relative;
-  padding-bottom: 1.35rem;
+  padding-bottom: 1.25rem;
 }
 
 .sc-timeline-item:last-child {
@@ -31,11 +31,11 @@
   height: 16px;
   border-radius: 50%;
   background: var(--sc-accent);
-  border: 3px solid #dbeafe;
+  border: 3px solid var(--sc-accent-tint);
 }
 
 .sc-timeline-card {
-  background: var(--sc-surface-muted);
+  background: var(--sc-surface-subtle);
   border: 1px solid var(--sc-border);
   border-radius: var(--sc-radius-sm);
   padding: 0.85rem 1rem;

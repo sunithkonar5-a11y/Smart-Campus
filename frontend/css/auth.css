@@ -1,37 +1,57 @@
-/* Authentication pages */
+/* Authentication pages — architectural navy/teal split card */
 .sc-auth-wrapper {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2rem 1rem;
-  background: linear-gradient(145deg, #eff6ff 0%, #e0e7ff 50%, #f8fafc 100%);
+  padding: 1.5rem 1rem;
+  background: var(--sc-grad-canvas);
 }
 
 .sc-auth-card {
   width: 100%;
-  max-width: 960px;
+  max-width: 60rem;
   background: var(--sc-surface);
   border: 1px solid var(--sc-border);
   border-radius: var(--sc-radius-lg);
   box-shadow: var(--sc-shadow-lg);
   overflow: hidden;
   display: grid;
-  grid-template-columns: 1fr 1.05fr;
+  grid-template-columns: 1fr;
 }
 
 .sc-auth-card.compact {
-  max-width: 480px;
+  max-width: 30rem;
   grid-template-columns: 1fr;
 }
 
 .sc-auth-aside {
-  background: linear-gradient(155deg, #0f172a 0%, #1e3a8a 100%);
+  background: var(--sc-grad-hero);
   color: #ffffff;
-  padding: 2.5rem;
+  padding: 1.75rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.sc-auth-aside::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 2rem 2rem;
+  pointer-events: none;
+}
+
+.sc-auth-aside > * {
+  position: relative;
+  z-index: 1;
 }
 
 .sc-auth-aside h2 {
@@ -39,17 +59,23 @@
 }
 
 .sc-auth-aside p {
-  color: #dbeafe;
+  color: var(--sc-accent-tint);
 }
 
 .sc-auth-form-pane {
-  padding: 2.5rem;
+  padding: 1.75rem;
+}
+
+.sc-auth-form-pane .form-control,
+.sc-auth-form-pane .form-select,
+.sc-auth-form-pane .btn-sc-primary {
+  min-height: var(--sc-touch-mobile);
 }
 
 .sc-demo-box {
-  background: var(--sc-surface-muted);
-  border: 1px solid var(--sc-border);
-  border-radius: var(--sc-radius-sm);
-  padding: 0.85rem 1rem;
-  font-size: 0.82rem;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--sc-radius-md);
+  padding: 0.95rem 1rem;
+  font-size: var(--sc-text-xs);
 }

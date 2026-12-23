@@ -1,9 +1,10 @@
 /* Faculty module styling */
 .sc-faculty-chip {
   background: var(--sc-indigo-soft);
-  color: #3730a3;
-  font-size: 0.78rem;
+  color: var(--sc-indigo-text);
+  font-size: var(--sc-text-xs);
   font-weight: 600;
   padding: 0.25rem 0.65rem;
-  border-radius: 999px;
+  border-radius: var(--sc-radius-pill);
+  border: 1px solid var(--sc-accent-border);
 }

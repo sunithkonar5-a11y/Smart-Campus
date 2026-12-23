@@ -24,6 +24,8 @@ window.SC_NOTIF_PANEL = {
     document.addEventListener('click', (e) => {
       if (!panel.contains(e.target) && !e.target.closest('#sc-notif-btn')) {
         panel.classList.remove('show');
+        const btn = document.getElementById('sc-notif-btn');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
       }
     });
   }

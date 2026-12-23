@@ -46,7 +46,7 @@
                 </div>
               </div>
             </div>
-            <p class="text-secondary sc-break-words" style="white-space:pre-line; line-height:1.7;">${SC_COMMON.escapeHtml(e.description)}</p>
+            <p class="text-secondary sc-break-words sc-prose">${SC_COMMON.escapeHtml(e.description)}</p>
             ${e.registration_link ? `<a href="${SC_COMMON.escapeHtml(e.registration_link)}" target="_blank" rel="noopener noreferrer" class="btn btn-sc-primary mt-2"><i class="bi bi-box-arrow-up-right me-1"></i>Event Registration</a>` : ''}
           </div>
         </div>

@@ -1,7 +1,7 @@
-/* Public landing page */
+/* Public Landing Page — Layered Institutional Navy/Teal Identity */
 .sc-public-nav {
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--sc-border);
   position: sticky;
   top: 0;
@@ -9,24 +9,50 @@
 }
 
 .sc-hero {
-  background: linear-gradient(160deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+  background: var(--sc-grad-hero);
   color: #ffffff;
-  padding: 4.5rem 0 4rem;
+  padding: 3rem 0 2.75rem;
   position: relative;
   overflow: hidden;
 }
 
+/* Subtle architectural grid texture on hero backdrop */
+.sc-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 2.5rem 2.5rem;
+  pointer-events: none;
+}
+
+.sc-hero > .sc-container {
+  position: relative;
+  z-index: 1;
+  animation: scHeroEnter 0.55s var(--sc-ease);
+}
+
+@keyframes scHeroEnter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .sc-hero h1 {
   color: #ffffff;
-  font-size: clamp(2rem, 4vw, 3.1rem);
-  line-height: 1.15;
+  font-size: clamp(2rem, 4.2vw, 3.15rem);
+  font-weight: 800;
+  line-height: 1.1;
   margin-bottom: 1rem;
+  letter-spacing: -0.03em;
 }
 
 .sc-hero p.lead {
-  color: #dbeafe;
-  font-size: 1.08rem;
-  max-width: 560px;
+  color: var(--sc-accent-tint);
+  font-size: clamp(1rem, 1.4vw, 1.08rem);
+  max-width: 56ch;
+  line-height: 1.65;
 }
 
 .sc-hero-badge {
@@ -34,24 +60,25 @@
   align-items: center;
   gap: 0.45rem;
   padding: 0.35rem 0.9rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  color: #eff6ff;
-  font-size: 0.82rem;
+  border-radius: var(--sc-radius-pill);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: var(--sc-text-xs);
   font-weight: 600;
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.25rem;
 }
 
 .sc-hero-art {
-  border-radius: 20px;
+  border-radius: var(--sc-radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   box-shadow: var(--sc-shadow-lg);
   width: 100%;
   height: auto;
 }
 
 .sc-section {
-  padding: 4rem 0;
+  padding: 3.75rem 0;
 }
 
 .sc-feature-card {
@@ -60,24 +87,26 @@
   border-radius: var(--sc-radius);
   padding: 1.5rem;
   height: 100%;
-  transition: transform var(--sc-transition), box-shadow var(--sc-transition);
+  box-shadow: var(--sc-shadow-xs);
+  transition: border-color var(--sc-transition), box-shadow var(--sc-transition);
 }
 
 .sc-feature-card:hover {
-  transform: translateY(-3px);
+  border-color: var(--sc-accent-border);
   box-shadow: var(--sc-shadow-sm);
 }
 
 .sc-feature-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  background: var(--sc-accent-soft);
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--sc-radius-md);
+  background: var(--sc-grad-accent-surface);
+  border: 1px solid var(--sc-accent-border);
   color: var(--sc-primary);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.4rem;
+  font-size: 1.3rem;
   margin-bottom: 1rem;
 }
 
@@ -87,6 +116,13 @@
   border-radius: var(--sc-radius-lg);
   padding: 1.75rem;
   height: 100%;
+  box-shadow: var(--sc-shadow-xs);
+  transition: border-color var(--sc-transition), box-shadow var(--sc-transition);
+}
+
+.sc-role-card:hover {
+  border-color: var(--sc-accent-border);
+  box-shadow: var(--sc-shadow-sm);
 }
 
 .sc-kpi-strip {
@@ -96,7 +132,8 @@
 }
 
 .sc-kpi-num {
-  font-size: 1.85rem;
+  font-size: var(--sc-text-2xl);
   font-weight: 800;
   color: var(--sc-primary);
+  font-variant-numeric: tabular-nums;
 }

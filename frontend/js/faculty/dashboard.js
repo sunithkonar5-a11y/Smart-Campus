@@ -24,7 +24,7 @@
           <div class="p-3 border-bottom d-flex justify-content-between align-items-start gap-2">
             <div class="sc-min-w-0">
               <div class="fw-semibold small sc-break-words">${SC_COMMON.escapeHtml(n.title)}</div>
-              <div class="text-muted" style="font-size:0.76rem;">${SC_COMMON.escapeHtml(n.category)} &bull; ${SC_COMMON.formatDate(n.published_at)}</div>
+              <div class="sc-meta-text">${SC_COMMON.escapeHtml(n.category)} &bull; ${SC_COMMON.formatDate(n.published_at)}</div>
             </div>
             ${n.is_important ? '<span class="sc-badge sc-badge-danger">Important</span>' : ''}
           </div>`).join('')
@@ -35,7 +35,7 @@
           <a href="complaint-details.html?id=${c.id}" class="d-flex justify-content-between align-items-center gap-2 p-3 border-bottom text-decoration-none text-dark">
             <div class="sc-min-w-0">
               <div class="fw-semibold small text-truncate">${SC_COMMON.escapeHtml(c.title)}</div>
-              <div class="text-muted" style="font-size:0.76rem;">${SC_COMMON.escapeHtml(c.ticket_number)} &bull; ${SC_COMMON.escapeHtml(c.category)}</div>
+              <div class="sc-meta-text">${SC_COMMON.escapeHtml(c.ticket_number)} &bull; ${SC_COMMON.escapeHtml(c.category)}</div>
             </div>
             ${SC_COMMON.statusBadge(c.status)}
           </a>`).join('')
@@ -45,7 +45,7 @@
       ? events.items.map((e) => `
           <div class="p-3 border-bottom">
             <div class="fw-semibold small sc-break-words">${SC_COMMON.escapeHtml(e.title)}</div>
-            <div class="text-muted" style="font-size:0.76rem;">${SC_COMMON.formatDate(e.event_date, true)} &bull; ${SC_COMMON.escapeHtml(e.venue)}</div>
+            <div class="sc-meta-text">${SC_COMMON.formatDate(e.event_date, true)} &bull; ${SC_COMMON.escapeHtml(e.venue)}</div>
           </div>`).join('')
       : SC_COMMON.emptyState('bi-calendar-event', 'No upcoming events');
   } catch (err) {

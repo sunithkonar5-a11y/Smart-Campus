@@ -6,6 +6,9 @@
   <title>Document Management | Admin | SmartCampus</title>
   <meta name="description" content="Upload, download, and manage official PDF, DOCX, and XLSX college documents securely.">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
@@ -16,7 +19,7 @@
     <div class="sc-main-wrap">
       <div id="sc-navbar-slot"></div>
       <main class="sc-content">
-        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <div class="sc-toolbar">
           <p class="small text-muted mb-0">Allowed formats: PDF, DOCX, XLSX (max 10 MB). Stored outside public directories.</p>
           <button type="button" class="btn btn-sc-primary btn-sm" data-bs-toggle="modal" data-bs-target="#uploadDocModal">
             <i class="bi bi-cloud-arrow-up me-1"></i>Upload Document
@@ -31,7 +34,7 @@
     </div>
   </div>
   <div class="modal fade" id="uploadDocModal" tabindex="-1">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-dialog-scrollable modal-fullscreen-sm-down">
       <form class="modal-content" id="upload-doc-form">
         <div class="modal-header"><h5 class="modal-title fw-bold">Upload Official Document</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
         <div class="modal-body d-grid gap-3">
@@ -60,6 +63,7 @@
   <script src="../js/auth.js"></script>
   <script src="../js/notifications.js"></script>
   <script src="../components/sidebar.js"></script>
+  <script src="../components/bottom-nav.js"></script>
   <script src="../components/navbar.js"></script>
   <script src="../components/notification-panel.js"></script>
   <script src="../components/modal.js"></script>

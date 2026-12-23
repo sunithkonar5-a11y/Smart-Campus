@@ -1,44 +1,129 @@
 :root {
-  --sc-primary: #1e3a8a;
-  --sc-primary-hover: #1d4ed8;
+  /* SmartCampus Brand Palette — JIS College of Engineering (WCAG AA >= 4.5:1) */
+  --sc-primary: #1e3a5f;
+  --sc-primary-deep: #0b192c;
+  --sc-primary-hover: #152b47;
   --sc-accent: #2563eb;
+  --sc-accent-hover: #1d4ed8;
   --sc-accent-soft: #eff6ff;
-  --sc-indigo-soft: #eef2ff;
-  --sc-success: #059669;
-  --sc-success-soft: #ecfdf5;
-  --sc-warning: #d97706;
-  --sc-warning-soft: #fffbeb;
-  --sc-danger: #dc2626;
-  --sc-danger-soft: #fef2f2;
-  --sc-info: #0284c7;
-  --sc-info-soft: #f0f9ff;
+  --sc-accent-border: #bfdbfe;
+  --sc-accent-tint: #dbeafe;
+  --sc-teal: #0e7490;
+  --sc-teal-soft: #ecfeff;
+  --sc-highlight: #b45309;
+  --sc-highlight-soft: #fffbeb;
+  --sc-highlight-border: #fde68a;
+  --sc-cta: #ea580c;
+  --sc-cta-hover: #c2410c;
+  --sc-cta-soft: #fff7ed;
 
-  --sc-bg: #f4f6fb;
+  --sc-indigo: #4338ca;
+  --sc-indigo-soft: #eef2ff;
+  --sc-indigo-text: #3730a3;
+
+  --sc-success: #059669;
+  --sc-success-text: #065f46;
+  --sc-success-soft: #ecfdf5;
+  --sc-success-border: #a7f3d0;
+
+  --sc-warning: #d97706;
+  --sc-warning-text: #92400e;
+  --sc-warning-soft: #fffbeb;
+  --sc-warning-border: #fde68a;
+
+  --sc-danger: #dc2626;
+  --sc-danger-text: #991b1b;
+  --sc-danger-soft: #fef2f2;
+  --sc-danger-border: #fecaca;
+  --sc-danger-tint: #fff7f7;
+
+  --sc-info: #0284c7;
+  --sc-info-text: #075985;
+  --sc-info-soft: #f0f9ff;
+  --sc-info-border: #bae6fd;
+
+  /* Neutrals */
+  --sc-bg: #f4f7fb;
   --sc-surface: #ffffff;
-  --sc-surface-muted: #f8fafc;
-  --sc-border: #e2e8f0;
-  --sc-border-strong: #cbd5e1;
+  --sc-surface-muted: #eef3f9;
+  --sc-surface-subtle: #f8fafd;
+  --sc-border: #dde5ef;
+  --sc-border-strong: #c4d0e0;
 
   --sc-text: #0f172a;
-  --sc-text-secondary: #475569;
-  --sc-text-muted: #64748b;
+  --sc-text-secondary: #334155;
+  --sc-text-muted: #475569;
+  --sc-text-subtle: #64748b;
 
+  /* Sidebar & shell dimensions */
   --sc-sidebar-bg: #0f172a;
+  --sc-sidebar-bg-end: #13233d;
+  --sc-sidebar-surface: rgba(255, 255, 255, 0.08);
+  --sc-sidebar-border: rgba(255, 255, 255, 0.09);
   --sc-sidebar-text: #cbd5e1;
+  --sc-sidebar-muted: #94a3b8;
+  --sc-sidebar-role: #7dd3fc;
   --sc-sidebar-active: #2563eb;
-  --sc-sidebar-width: 260px;
-  --sc-navbar-height: 68px;
+  --sc-sidebar-width: 16.25rem;      /* 260px */
+  --sc-navbar-height: 3.5rem;        /* 56px mobile -> 68px desktop */
+  --sc-bottom-nav-height: 4rem;      /* 64px mobile bottom nav */
 
-  --sc-radius-sm: 8px;
-  --sc-radius: 12px;
-  --sc-radius-lg: 16px;
+  /* Harmonious Campus Gradients (restrained, purposeful, non-purple) */
+  --sc-grad-hero: linear-gradient(135deg, #0b192c 0%, #1e3a5f 56%, #0e7490 100%);
+  --sc-grad-primary: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+  --sc-grad-sidebar: linear-gradient(180deg, #0f172a 0%, #13233d 100%);
+  --sc-grad-accent-surface: linear-gradient(135deg, #ffffff 0%, #eff6ff 60%, #ecfeff 100%);
+  --sc-grad-card-head: linear-gradient(180deg, #ffffff 0%, #f8fafd 100%);
+  --sc-grad-canvas: linear-gradient(180deg, #f4f7fb 0%, #eaf0f8 100%);
+  --sc-grad-active-pill: linear-gradient(135deg, #2563eb 0%, #0e7490 100%);
+
+  /* Chart palette tokens */
+  --sc-chart-1: #1e3a5f;
+  --sc-chart-2: #0e7490;
+  --sc-chart-3: #d97706;
+  --sc-chart-4: #2563eb;
+  --sc-chart-5: #059669;
+  --sc-chart-6: #dc2626;
+  --sc-chart-grid: #dde5ef;
+
+  /* Spacing & intentional radius hierarchy (controls -> cards -> hero/modals) */
+  --sc-space-1: 0.25rem;
+  --sc-space-2: 0.5rem;
+  --sc-space-3: 0.75rem;
+  --sc-space-4: 1rem;
+  --sc-space-5: 1.25rem;
+  --sc-space-6: 1.5rem;
+  --sc-space-8: 2rem;
+
+  --sc-radius-xs: 0.375rem;   /* 6px badges/small controls */
+  --sc-radius-sm: 0.5rem;     /* 8px inputs/buttons/nav rows */
+  --sc-radius-md: 0.625rem;   /* 10px inner tiles/timeline cards */
+  --sc-radius: 0.875rem;      /* 14px primary cards/toolbars */
+  --sc-radius-lg: 1.25rem;    /* 20px hero art/auth shell/modals */
   --sc-radius-pill: 999px;
 
+  /* Layered Navy-Tinted Elevation */
   --sc-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --sc-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
-  --sc-shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
-  --sc-shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.14);
+  --sc-shadow-sm: 0 4px 12px rgba(30, 58, 95, 0.07);
+  --sc-shadow-md: 0 12px 28px rgba(15, 23, 42, 0.11);
+  --sc-shadow-lg: 0 22px 48px rgba(11, 25, 44, 0.18);
 
-  --sc-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --sc-transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Distinctive Academic-SaaS Typography Pairing */
+  --sc-font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --sc-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --sc-text-xs: 0.75rem;   /* 12px hard floor */
+  --sc-text-sm: 0.875rem;  /* 14px tables, nav, secondary */
+  --sc-text-base: 1rem;    /* 16px body, inputs */
+  --sc-text-lg: 1.125rem;  /* 18px headings */
+  --sc-text-xl: 1.5rem;    /* 24px KPIs */
+  --sc-text-2xl: 1.85rem;  /* 29.6px hero numbers */
+
+  /* Accessible touch target floors */
+  --sc-touch-min: 44px;
+  --sc-touch-mobile: 48px;
+
+  /* Motion */
+  --sc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sc-transition: 0.18s var(--sc-ease);
+  --sc-transition-slow: 0.28s var(--sc-ease);
 }
