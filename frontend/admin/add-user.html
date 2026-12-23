@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add User | Admin | SmartCampus</title>
+  <meta name="description" content="Create a new student, faculty, or administrator account on SmartCampus.">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="sc-app-shell">
+    <div id="sc-sidebar-slot"></div>
+    <div class="sc-main-wrap">
+      <div id="sc-navbar-slot"></div>
+      <main class="sc-content">
+        <a href="users.html" class="btn btn-sc-outline btn-sm mb-3"><i class="bi bi-arrow-left me-1"></i>Back to Users</a>
+        <div class="sc-card" style="max-width:760px;">
+          <div class="sc-card-header"><h2 class="h6 fw-bold">Create Campus Account</h2></div>
+          <div class="sc-card-body">
+            <div id="add-user-alert"></div>
+            <form id="add-user-form">
+              <div class="row g-3">
+                <div class="col-12 col-sm-6"><label for="u-name" class="form-label small fw-semibold">Full Name *</label><input id="u-name" class="form-control" required></div>
+                <div class="col-12 col-sm-6"><label for="u-email" class="form-label small fw-semibold">Email *</label><input type="email" id="u-email" class="form-control" required></div>
+                <div class="col-12 col-sm-6"><label for="u-password" class="form-label small fw-semibold">Password *</label><input type="password" id="u-password" class="form-control" required minlength="6"></div>
+                <div class="col-12 col-sm-6">
+                  <label for="u-role" class="form-label small fw-semibold">Role *</label>
+                  <select id="u-role" class="form-select">
+                    <option value="student">Student</option>
+                    <option value="faculty">Faculty</option>
+                    <option value="admin">Administrator</option>
+                  </select>
+                </div>
+                <div class="col-12 col-sm-6"><label for="u-dept" class="form-label small fw-semibold">Department</label><select id="u-dept" class="form-select"></select></div>
+                <div class="col-12 col-sm-6"><label for="u-phone" class="form-label small fw-semibold">Phone</label><input id="u-phone" class="form-control"></div>
+                <div class="col-12 col-sm-4"><label for="u-roll" class="form-label small fw-semibold">Roll Number</label><input id="u-roll" class="form-control"></div>
+                <div class="col-12 col-sm-4"><label for="u-sem" class="form-label small fw-semibold">Semester</label><input type="number" id="u-sem" class="form-control" min="1" max="8"></div>
+                <div class="col-12 col-sm-4"><label for="u-designation" class="form-label small fw-semibold">Designation</label><input id="u-designation" class="form-control"></div>
+              </div>
+              <button type="submit" class="btn btn-sc-primary mt-4">Create User</button>
+            </form>
+          </div>
+        </div>
+      </main>
+      <div id="sc-footer-slot"></div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../components/sidebar.js"></script>
+  <script src="../components/navbar.js"></script>
+  <script src="../components/notification-panel.js"></script>
+  <script src="../components/footer.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/admin/users.js"></script>
+</body>
+</html>

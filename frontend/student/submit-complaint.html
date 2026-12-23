@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submit Complaint | SmartCampus</title>
+  <meta name="description" content="Submit a new campus complaint or infrastructure issue to the SmartCampus grievance team.">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="sc-app-shell">
+    <div id="sc-sidebar-slot"></div>
+    <div class="sc-main-wrap">
+      <div id="sc-navbar-slot"></div>
+      <main class="sc-content">
+        <a href="complaints.html" class="btn btn-sc-outline btn-sm mb-3">
+          <i class="bi bi-arrow-left me-1"></i>Back to My Complaints
+        </a>
+        <div class="sc-card" style="max-width:760px;">
+          <div class="sc-card-header"><h2 class="h6 fw-bold">Submit a Campus Complaint</h2></div>
+          <div class="sc-card-body">
+            <div id="submit-alert"></div>
+            <form id="complaint-form" novalidate>
+              <div class="row g-3">
+                <div class="col-12">
+                  <label for="comp-title" class="form-label small fw-semibold">Issue Title *</label>
+                  <input type="text" id="comp-title" class="form-control" required maxlength="200" placeholder="Short summary of the issue">
+                </div>
+                <div class="col-12 col-sm-6">
+                  <label for="comp-category" class="form-label small fw-semibold">Category *</label>
+                  <select id="comp-category" class="form-select"></select>
+                </div>
+                <div class="col-12 col-sm-6">
+                  <label for="comp-priority" class="form-label small fw-semibold">Priority</label>
+                  <select id="comp-priority" class="form-select">
+                    <option value="Low">Low</option>
+                    <option value="Normal" selected>Normal</option>
+                    <option value="High">High</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label for="comp-description" class="form-label small fw-semibold">Description *</label>
+                  <textarea id="comp-description" class="form-control" rows="5" required placeholder="Include exact building/room number and what happened..."></textarea>
+                </div>
+                <div class="col-12">
+                  <label for="comp-attachment" class="form-label small fw-semibold">Attachment (Optional, max 10 MB)</label>
+                  <input type="file" id="comp-attachment" class="form-control" accept=".pdf,.docx,.xlsx,.png,.jpg,.jpeg,.webp">
+                </div>
+              </div>
+              <div class="mt-4 d-flex gap-2">
+                <button type="submit" id="comp-submit-btn" class="btn btn-sc-primary">Submit Complaint</button>
+                <a href="complaints.html" class="btn btn-light">Cancel</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+      <div id="sc-footer-slot"></div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../components/sidebar.js"></script>
+  <script src="../components/navbar.js"></script>
+  <script src="../components/notification-panel.js"></script>
+  <script src="../components/footer.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/student/complaints.js"></script>
+</body>
+</html>

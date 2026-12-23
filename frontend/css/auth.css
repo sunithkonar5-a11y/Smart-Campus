@@ -1,0 +1,55 @@
+/* Authentication pages */
+.sc-auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background: linear-gradient(145deg, #eff6ff 0%, #e0e7ff 50%, #f8fafc 100%);
+}
+
+.sc-auth-card {
+  width: 100%;
+  max-width: 960px;
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-border);
+  border-radius: var(--sc-radius-lg);
+  box-shadow: var(--sc-shadow-lg);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+}
+
+.sc-auth-card.compact {
+  max-width: 480px;
+  grid-template-columns: 1fr;
+}
+
+.sc-auth-aside {
+  background: linear-gradient(155deg, #0f172a 0%, #1e3a8a 100%);
+  color: #ffffff;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sc-auth-aside h2 {
+  color: #ffffff;
+}
+
+.sc-auth-aside p {
+  color: #dbeafe;
+}
+
+.sc-auth-form-pane {
+  padding: 2.5rem;
+}
+
+.sc-demo-box {
+  background: var(--sc-surface-muted);
+  border: 1px solid var(--sc-border);
+  border-radius: var(--sc-radius-sm);
+  padding: 0.85rem 1rem;
+  font-size: 0.82rem;
+}

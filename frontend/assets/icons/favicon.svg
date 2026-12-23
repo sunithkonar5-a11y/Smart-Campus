@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SmartCampus Favicon">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#g)"/>
+  <path d="M32 14L10 25l22 11 18-9v13h4V25L32 14z" fill="#ffffff"/>
+  <path d="M18 31.5V43c0 3.2 6.3 7 14 7s14-3.8 14-7V31.5L32 38.6 18 31.5z" fill="#dbeafe"/>
+  <circle cx="50" cy="44" r="3" fill="#facc15"/>
+</svg>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartCampus &mdash; AI-Powered Campus Assistance System | JIS College of Engineering</title>
+  <meta name="description" content="SmartCampus centralizes official college notices, events, academic schedules, complaint tracking, and a verified AI campus assistant for JIS College of Engineering.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <nav class="navbar navbar-expand-lg sc-public-nav py-2">
+    <div class="sc-container d-flex align-items-center justify-content-between">
+      <a class="sc-link-brand text-dark" href="index.html">
+        <img src="assets/images/logo.svg" alt="SmartCampus logo">
+        <span>SmartCampus</span>
+      </a>
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#publicNavbar" aria-controls="publicNavbar" aria-expanded="false" aria-label="Toggle navigation menu">
+        <i class="bi bi-list fs-2 text-dark"></i>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="publicNavbar">
+        <ul class="navbar-nav align-items-lg-center gap-lg-3 my-3 my-lg-0">
+          <li class="nav-item"><a class="nav-link fw-medium" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link fw-medium" href="#roles">Portals</a></li>
+          <li class="nav-item"><a class="nav-link fw-medium" href="#assistant">AI Assistant</a></li>
+          <li class="nav-item"><a class="nav-link fw-medium" href="#contact">Contact</a></li>
+        </ul>
+        <div class="d-flex flex-column flex-lg-row gap-2 ms-lg-3 pb-2 pb-lg-0">
+          <a href="login.html" class="btn btn-sc-outline btn-sm">Sign In</a>
+          <a href="register.html" class="btn btn-sc-primary btn-sm">Student Register</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-grow-1">
+    <section class="sc-hero">
+      <div class="sc-container">
+        <div class="row align-items-center g-5">
+          <div class="col-12 col-lg-6">
+            <span class="sc-hero-badge">
+              <i class="bi bi-mortarboard-fill"></i> JIS College of Engineering &bull; IT Dept.
+            </span>
+            <h1>One Campus. One Platform. Smarter Experiences.</h1>
+            <p class="lead mb-4">
+              Centralize official notices, examination schedules, campus events, complaint tracking,
+              and verified AI-powered campus assistance in one secure platform for students, faculty,
+              and administrators.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="login.html" class="btn btn-light btn-lg fw-semibold px-4 text-primary">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Access Portal
+              </a>
+              <a href="register.html" class="btn btn-outline-light btn-lg fw-semibold px-4">
+                Create Student Account
+              </a>
+            </div>
+          </div>
+          <div class="col-12 col-lg-6">
+            <img src="assets/images/hero-campus.svg" alt="SmartCampus dashboard preview showing notices, stats, and AI assistant" class="sc-hero-art" width="640" height="420">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sc-kpi-strip" aria-label="Live Campus Statistics">
+      <div class="sc-container">
+        <div class="row g-3 text-center">
+          <div class="col-6 col-md-3">
+            <div class="sc-kpi-num" id="kpi-departments">-</div>
+            <div class="small text-muted fw-medium">Academic Departments</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="sc-kpi-num" id="kpi-notices">-</div>
+            <div class="small text-muted fw-medium">Official Notices</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="sc-kpi-num" id="kpi-events">-</div>
+            <div class="small text-muted fw-medium">Upcoming Events</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="sc-kpi-num" id="kpi-academics">-</div>
+            <div class="small text-muted fw-medium">Academic Records</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="sc-section">
+      <div class="sc-container">
+        <div class="text-center mb-5">
+          <span class="sc-badge sc-badge-primary mb-2">Core Capabilities</span>
+          <h2 class="fw-bold">Everything your campus needs in one hub</h2>
+          <p class="text-muted mx-auto" style="max-width:620px;">
+            Built to replace scattered notice boards and chat threads with role-based workflows backed by a single verified database.
+          </p>
+        </div>
+        <div class="row g-4">
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="sc-feature-card">
+              <div class="sc-feature-icon"><i class="bi bi-megaphone"></i></div>
+              <h3 class="h5 fw-bold">Smart Notice Board</h3>
+              <p class="text-secondary small mb-0">Categorized, searchable official circulars with priority highlights, department filtering, and secure downloadable attachments.</p>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="sc-feature-card">
+              <div class="sc-feature-icon"><i class="bi bi-calendar-check"></i></div>
+              <h3 class="h5 fw-bold">Academics &amp; Exams</h3>
+              <p class="text-secondary small mb-0">Unified access to academic calendars, semester exam routines, important deadlines, and institutional holiday announcements.</p>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="sc-feature-card">
+              <div class="sc-feature-icon"><i class="bi bi-calendar-event"></i></div>
+              <h3 class="h5 fw-bold">Campus Events</h3>
+              <p class="text-secondary small mb-0">Discover technical fests, workshops, hackathons, and cultural evenings with venue details, schedules, and past archives.</p>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="sc-feature-card">
+              <div class="sc-feature-icon"><i class="bi bi-chat-left-text"></i></div>
+              <h3 class="h5 fw-bold">Complaint Tracking</h3>
+              <p class="text-secondary small mb-0">Submit campus issues with unique ticket numbers, faculty assignment, and transparent timestamped resolution timelines.</p>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="sc-feature-card">
+              <div class="sc-feature-icon"><i class="bi bi-stars"></i></div>
+              <h3 class="h5 fw-bold">Verified AI Assistant</h3>
+              <p class="text-secondary small mb-0">Ask about exams, holidays, notices, events, or your complaints. Answers come strictly from verified SmartCampus records.</p>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="sc-feature-card">
+              <div class="sc-feature-icon"><i class="bi bi-shield-lock"></i></div>
+              <h3 class="h5 fw-bold">Role-Based Security</h3>
+              <p class="text-secondary small mb-0">JWT authentication, bcrypt password hashing, private complaint isolation, and backend-enforced permissions for every role.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roles" class="sc-section bg-white border-top border-bottom">
+      <div class="sc-container">
+        <div class="text-center mb-5">
+          <span class="sc-badge sc-badge-info mb-2">Role-Specific Dashboards</span>
+          <h2 class="fw-bold">Tailored workspaces for every campus member</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-12 col-lg-4">
+            <div class="sc-role-card">
+              <div class="sc-stat-icon primary mb-3"><i class="bi bi-person-badge"></i></div>
+              <h3 class="h5 fw-bold">Students</h3>
+              <ul class="text-secondary small ps-3 d-grid gap-2 mb-4">
+                <li>View latest notices &amp; exam reminders</li>
+                <li>Filter academic updates &amp; events</li>
+                <li>Submit &amp; track complaints privately</li>
+                <li>Query the verified AI Campus Assistant</li>
+              </ul>
+              <a href="register.html" class="btn btn-sc-primary btn-sm">Student Signup</a>
+            </div>
+          </div>
+          <div class="col-12 col-lg-4">
+            <div class="sc-role-card">
+              <div class="sc-stat-icon info mb-3"><i class="bi bi-easel2"></i></div>
+              <h3 class="h5 fw-bold">Faculty</h3>
+              <ul class="text-secondary small ps-3 d-grid gap-2 mb-4">
+                <li>Publish authorized academic notices</li>
+                <li>Manage department academic updates</li>
+                <li>Review assigned student complaints</li>
+                <li>Post progress updates &amp; resolve issues</li>
+              </ul>
+              <a href="login.html" class="btn btn-sc-outline btn-sm">Faculty Sign In</a>
+            </div>
+          </div>
+          <div class="col-12 col-lg-4">
+            <div class="sc-role-card">
+              <div class="sc-stat-icon success mb-3"><i class="bi bi-gear-wide-connected"></i></div>
+              <h3 class="h5 fw-bold">Administrators</h3>
+              <ul class="text-secondary small ps-3 d-grid gap-2 mb-4">
+                <li>Manage user accounts, roles &amp; departments</li>
+                <li>Assign complaints &amp; track analytics</li>
+                <li>Upload official PDF, DOCX &amp; XLSX docs</li>
+                <li>Configure campus-wide platform settings</li>
+              </ul>
+              <a href="login.html" class="btn btn-sc-outline btn-sm">Admin Sign In</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="assistant" class="sc-section">
+      <div class="sc-container">
+        <div class="row align-items-center g-4">
+          <div class="col-12 col-lg-6">
+            <span class="sc-badge sc-badge-primary mb-2">Database-Grounded AI</span>
+            <h2 class="fw-bold mb-3">Accurate answers, never invented dates</h2>
+            <p class="text-secondary mb-3">
+              The SmartCampus AI Assistant retrieves verified records straight from the college database before
+              composing natural responses via Google Gemini API. Every answer includes source references and
+              strictly protects private student complaint information.
+            </p>
+            <div class="d-flex flex-wrap gap-2 mb-4">
+              <span class="sc-badge sc-badge-neutral">"When is the next examination?"</span>
+              <span class="sc-badge sc-badge-neutral">"What are upcoming events?"</span>
+              <span class="sc-badge sc-badge-neutral">"Show latest placement notice"</span>
+              <span class="sc-badge sc-badge-neutral">"Status of my complaint?"</span>
+            </div>
+            <a href="login.html" class="btn btn-sc-primary">Try AI Assistant</a>
+          </div>
+          <div class="col-12 col-lg-6">
+            <div class="sc-card p-3 p-md-4 bg-white">
+              <div class="d-flex align-items-center gap-2 border-bottom pb-3 mb-3">
+                <i class="bi bi-stars text-primary fs-5"></i>
+                <strong class="small">SmartCampus AI Workflow</strong>
+              </div>
+              <ol class="small text-secondary d-grid gap-2 mb-0 ps-3">
+                <li>Question is classified into notices, exams, holidays, events, placements, or complaints.</li>
+                <li>Backend retrieves only verified, role-authorized database records.</li>
+                <li>Controlled prompt grounds Google Gemini API strictly on those records.</li>
+                <li>Validator ensures unavailable data returns an honest fallback message with source links.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="sc-section bg-white border-top">
+      <div class="sc-container text-center">
+        <h2 class="fw-bold mb-2">Need Campus Portal Support?</h2>
+        <p class="text-secondary mb-4">Reach the JIS College of Engineering SmartCampus Helpdesk directly.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a href="tel:+913325822865" class="btn btn-sc-outline">
+            <i class="bi bi-telephone me-2"></i>+91 33 2582 2865
+          </a>
+          <a href="mailto:support@smartcampus-jis.ac.in" class="btn btn-sc-primary">
+            <i class="bi bi-envelope me-2"></i>support@smartcampus-jis.ac.in
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="sc-public-footer-slot"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="components/footer.js"></script>
+  <script>
+    SC_FOOTER.renderPublicFooter();
+    (async () => {
+      try {
+        const stats = await SC_API.get('/public/overview', { skipAuthRedirect: true });
+        document.getElementById('kpi-departments').textContent = stats.departments;
+        document.getElementById('kpi-notices').textContent = stats.notices;
+        document.getElementById('kpi-events').textContent = stats.upcoming_events;
+        document.getElementById('kpi-academics').textContent = stats.academic_records;
+      } catch (_err) {
+        // Keep clean dash fallback if server is offline
+      }
+    })();
+  </script>
+</body>
+</html>

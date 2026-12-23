@@ -1,0 +1,89 @@
+@import url('variables.css');
+@import url('reset.css');
+@import url('components.css');
+@import url('dashboard.css');
+@import url('landing.css');
+@import url('auth.css');
+@import url('student.css');
+@import url('faculty.css');
+@import url('admin.css');
+@import url('notices.css');
+@import url('complaints.css');
+@import url('assistant.css');
+@import url('responsive.css');
+
+/* Global helpers */
+.sc-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.sc-text-muted {
+  color: var(--sc-text-muted) !important;
+}
+
+.sc-min-w-0 {
+  min-width: 0 !important;
+}
+
+.sc-break-words {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.sc-link-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: inherit;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.sc-link-brand:hover {
+  color: inherit;
+  opacity: 0.92;
+}
+
+.sc-link-brand img {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.sc-footer {
+  background: #0f172a;
+  color: #cbd5e1;
+  padding: 3rem 0 1.5rem;
+  margin-top: auto;
+}
+
+.sc-footer h6 {
+  color: #ffffff;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 1rem;
+}
+
+.sc-footer a {
+  color: #cbd5e1;
+  font-size: 0.92rem;
+}
+
+.sc-footer a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.sc-footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}

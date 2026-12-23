@@ -1,0 +1,20 @@
+/* Student module styling */
+.sc-quick-action {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--sc-radius-sm);
+  border: 1px solid var(--sc-border);
+  background: var(--sc-surface);
+  color: var(--sc-text);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all var(--sc-transition);
+}
+
+.sc-quick-action:hover {
+  border-color: var(--sc-accent);
+  background: var(--sc-accent-soft);
+  color: var(--sc-primary);
+}

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration | SmartCampus &mdash; JIS College of Engineering</title>
+  <meta name="description" content="Register your official student account on SmartCampus for JIS College of Engineering.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="sc-auth-wrapper">
+    <div class="sc-auth-card">
+      <div class="sc-auth-aside">
+        <div>
+          <a href="index.html" class="sc-link-brand text-white mb-4 d-inline-flex">
+            <img src="assets/images/logo.svg" alt="SmartCampus logo">
+            <span>SmartCampus</span>
+          </a>
+          <h2 class="fw-bold mb-3">Join the SmartCampus Student Portal</h2>
+          <p class="small">
+            Create your student account to receive official announcements, check exam schedules,
+            submit complaints, and ask questions to the AI Campus Assistant.
+          </p>
+        </div>
+        <div class="small text-white-50">
+          <i class="bi bi-shield-check me-1 text-info"></i>
+          Public registration creates a Student account only. Faculty and Admin roles are assigned exclusively by college administrators.
+        </div>
+      </div>
+
+      <div class="sc-auth-form-pane">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h1 class="h4 fw-bold mb-0">Student Registration</h1>
+          <a href="index.html" class="small text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Home</a>
+        </div>
+
+        <div id="register-alert"></div>
+
+        <form id="register-form" novalidate>
+          <div class="row g-3">
+            <div class="col-12">
+              <label for="full_name" class="form-label fw-semibold small">Full Name *</label>
+              <input type="text" id="full_name" class="form-control" required minlength="2" maxlength="120" placeholder="Enter your full name">
+            </div>
+            <div class="col-12">
+              <label for="email" class="form-label fw-semibold small">College Email *</label>
+              <input type="email" id="email" class="form-control" required placeholder="you@jiscollege.ac.in">
+            </div>
+            <div class="col-12 col-sm-6">
+              <label for="department_id" class="form-label fw-semibold small">Department</label>
+              <select id="department_id" class="form-select"></select>
+            </div>
+            <div class="col-12 col-sm-6">
+              <label for="semester" class="form-label fw-semibold small">Semester</label>
+              <select id="semester" class="form-select">
+                <option value="">Select semester</option>
+                <option value="1">Semester 1</option>
+                <option value="2">Semester 2</option>
+                <option value="3">Semester 3</option>
+                <option value="4">Semester 4</option>
+                <option value="5">Semester 5</option>
+                <option value="6">Semester 6</option>
+                <option value="7">Semester 7</option>
+                <option value="8">Semester 8</option>
+              </select>
+            </div>
+            <div class="col-12 col-sm-6">
+              <label for="roll_number" class="form-label fw-semibold small">Roll Number</label>
+              <input type="text" id="roll_number" class="form-control" maxlength="50" placeholder="JISCE-IT-2026-001">
+            </div>
+            <div class="col-12 col-sm-6">
+              <label for="phone" class="form-label fw-semibold small">Phone Number</label>
+              <input type="tel" id="phone" class="form-control" maxlength="20" placeholder="+91 98XXXXXXXX">
+            </div>
+            <div class="col-12 col-sm-6">
+              <label for="password" class="form-label fw-semibold small">Password *</label>
+              <input type="password" id="password" class="form-control" required minlength="6" placeholder="Min. 6 characters">
+            </div>
+            <div class="col-12 col-sm-6">
+              <label for="confirm_password" class="form-label fw-semibold small">Confirm Password *</label>
+              <input type="password" id="confirm_password" class="form-control" required minlength="6" placeholder="Re-enter password">
+            </div>
+          </div>
+
+          <button type="submit" id="register-submit" class="btn btn-sc-primary w-100 py-2 mt-4 mb-3">
+            Create Student Account
+          </button>
+        </form>
+
+        <p class="small text-center text-muted mb-0">
+          Already registered? <a href="login.html" class="fw-semibold">Sign in here</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    SC_COMMON.loadDepartmentSelect(document.getElementById('department_id'), 'Select department');
+
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const full_name = document.getElementById('full_name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const deptVal = document.getElementById('department_id').value;
+      const semVal = document.getElementById('semester').value;
+      const roll_number = document.getElementById('roll_number').value.trim() || null;
+      const phone = document.getElementById('phone').value.trim() || null;
+      const password = document.getElementById('password').value;
+      const confirm = document.getElementById('confirm_password').value;
+
+      if (full_name.length < 2 || !email) {
+        SC_COMMON.showInlineAlert('register-alert', 'Please provide your full name and a valid email address.', 'danger');
+        return;
+      }
+      if (password.length < 6) {
+        SC_COMMON.showInlineAlert('register-alert', 'Password must be at least 6 characters long.', 'danger');
+        return;
+      }
+      if (password !== confirm) {
+        SC_COMMON.showInlineAlert('register-alert', 'Passwords do not match.', 'danger');
+        return;
+      }
+
+      const btn = document.getElementById('register-submit');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Creating account...';
+
+      try {
+        const res = await SC_API.post('/auth/register', {
+          full_name,
+          email,
+          password,
+          department_id: deptVal ? Number(deptVal) : null,
+          semester: semVal ? Number(semVal) : null,
+          roll_number,
+          phone
+        }, { skipAuthRedirect: true });
+        SC_AUTH.setSession(res.access_token, res.user);
+        SC_COMMON.toast('Account created successfully!', 'success');
+        setTimeout(() => {
+          window.location.href = SC_AUTH.dashboardPathForRole(res.user.role);
+        }, 400);
+      } catch (err) {
+        SC_COMMON.showInlineAlert('register-alert', err.message, 'danger');
+        btn.disabled = false;
+        btn.textContent = 'Create Student Account';
+      }
+    });
+  </script>
+</body>
+</html>

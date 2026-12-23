@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Settings | Admin | SmartCampus</title>
+  <meta name="description" content="Configure institution details, academic year, contact info, and review AI/database status.">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="sc-app-shell">
+    <div id="sc-sidebar-slot"></div>
+    <div class="sc-main-wrap">
+      <div id="sc-navbar-slot"></div>
+      <main class="sc-content">
+        <div class="row g-4">
+          <div class="col-12 col-lg-8">
+            <div class="sc-card">
+              <div class="sc-card-header"><h2 class="h6 fw-bold">Institution Settings</h2></div>
+              <div class="sc-card-body">
+                <div id="settings-alert"></div>
+                <form id="settings-form">
+                  <div class="row g-3">
+                    <div class="col-12 col-sm-8"><label for="set-inst" class="form-label small fw-semibold">Institution Name</label><input id="set-inst" class="form-control"></div>
+                    <div class="col-12 col-sm-4"><label for="set-year" class="form-label small fw-semibold">Academic Year</label><input id="set-year" class="form-control"></div>
+                    <div class="col-12 col-sm-6"><label for="set-email" class="form-label small fw-semibold">Support Email</label><input type="email" id="set-email" class="form-control"></div>
+                    <div class="col-12 col-sm-6"><label for="set-phone" class="form-label small fw-semibold">Support Phone</label><input id="set-phone" class="form-control"></div>
+                    <div class="col-12"><label for="set-address" class="form-label small fw-semibold">Campus Address</label><input id="set-address" class="form-control"></div>
+                  </div>
+                  <button type="submit" class="btn btn-sc-primary mt-4">Save Settings</button>
+                </form>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-4">
+            <div class="sc-card">
+              <div class="sc-card-header"><h2 class="h6 fw-bold">Runtime Status</h2></div>
+              <div class="sc-card-body d-grid gap-3 small">
+                <div><div class="text-muted">Database Engine</div><div class="fw-bold" id="set-db">-</div></div>
+                <div><div class="text-muted">AI Model</div><div class="fw-bold" id="set-ai-model">-</div></div>
+                <div><div class="text-muted">Gemini Integration</div><div id="set-ai-status">-</div></div>
+                <div class="text-muted border-top pt-2">
+                  Set <code>GEMINI_API_KEY</code> in <code>backend/.env</code> to enable live Gemini responses. API keys are never exposed to the browser.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+      <div id="sc-footer-slot"></div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../components/sidebar.js"></script>
+  <script src="../components/navbar.js"></script>
+  <script src="../components/notification-panel.js"></script>
+  <script src="../components/footer.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/admin/settings.js"></script>
+</body>
+</html>
