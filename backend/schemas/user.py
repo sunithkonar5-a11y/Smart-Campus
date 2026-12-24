@@ -4,7 +4,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Optional
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
 from backend.models.user import UserRole
 
@@ -73,6 +73,18 @@ class AdminUserCreate(BaseModel):
     semester: Optional[int] = Field(default=None, ge=1, le=8)
     phone: Optional[str] = Field(default=None, max_length=30)
     designation: Optional[str] = Field(default=None, max_length=100)
+
+    @field_validator("email", mode="before")
+    @classmethod
+    def clean_email(cls, value: object) -> object:
+        return value.strip().lower() if isinstance(value, str) else value
+
+    @field_validator("password")
+    @classmethod
+    def check_password_not_blank(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("Password cannot be blank or whitespace only.")
+        return value
 
 
 class AdminUserUpdate(BaseModel):

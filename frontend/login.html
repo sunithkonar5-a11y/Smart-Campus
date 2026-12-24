@@ -18,18 +18,19 @@
     <div class="sc-auth-card">
       <div class="sc-auth-aside">
         <div>
-          <a href="index.html" class="sc-link-brand text-white mb-4 d-inline-flex">
+          <a href="index.html" class="sc-link-brand text-white mb-3 d-inline-flex">
             <img src="assets/images/logo.svg" alt="SmartCampus logo">
             <span>SmartCampus</span>
           </a>
-          <h2 class="fw-bold mb-3">Welcome back to your digital campus</h2>
-          <p class="small mb-4">
-            Access official notices, exam schedules, campus events, complaint updates,
-            and the database-verified AI assistant from one secure portal.
+          <h2 class="fw-bold mb-2">One portal for your entire campus</h2>
+          <p class="small mb-0">
+            Sign in with your registered email (including personal Gmail) or click a demo account
+            below to auto-fill credentials for testing.
           </p>
         </div>
+
         <div class="sc-demo-box text-dark">
-          <div class="fw-bold mb-2"><i class="bi bi-key me-1 text-primary"></i>Demo Accounts (Click to Auto-Fill)</div>
+          <div class="fw-bold mb-2"><i class="bi bi-key me-1 text-primary" aria-hidden="true"></i>Demo Accounts (Click to Auto-Fill)</div>
           <div class="d-grid gap-2">
             <button type="button" class="btn btn-sm btn-outline-primary text-start fill-demo" data-email="student@jiscollege.ac.in" data-pass="Student@123">
               <strong>Student:</strong> student@jiscollege.ac.in<br>
@@ -50,18 +51,29 @@
           </div>
         </div>
       </div>
+
       <div class="sc-auth-form-pane">
-        <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
           <h1 class="h4 fw-bold mb-0">Sign In</h1>
-          <a href="index.html" class="small text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Home</a>
+          <a href="index.html" class="small text-decoration-none"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Home</a>
         </div>
+
+        <ul class="nav nav-pills nav-fill gap-2 mb-4" aria-label="Authentication navigation">
+          <li class="nav-item">
+            <a class="nav-link active" href="login.html" aria-current="page">Sign In</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link border" href="register.html">Register</a>
+          </li>
+        </ul>
 
         <div id="login-alert"></div>
 
         <form id="login-form" novalidate>
           <div class="mb-3">
             <label for="email" class="form-label fw-semibold small">Email Address</label>
-            <input type="email" id="email" class="form-control" autocomplete="email" required placeholder="name@jiscollege.ac.in">
+            <input type="email" id="email" class="form-control" autocomplete="email" inputmode="email" required placeholder="name@jiscollege.ac.in or name@gmail.com">
+            <div class="invalid-feedback" id="email-error">Please enter a valid email address.</div>
           </div>
           <div class="mb-3">
             <div class="d-flex justify-content-between align-items-center mb-1">
@@ -70,9 +82,10 @@
             </div>
             <div class="input-group">
               <input type="password" id="password" class="form-control" autocomplete="current-password" required placeholder="Enter your password">
-              <button class="btn btn-outline-secondary" type="button" id="toggle-pass" aria-label="Toggle password visibility">
-                <i class="bi bi-eye"></i>
+              <button class="btn btn-outline-secondary" type="button" id="toggle-pass" aria-label="Show password" aria-pressed="false">
+                <i class="bi bi-eye" aria-hidden="true"></i>
               </button>
+              <div class="invalid-feedback" id="password-error">Please enter your password.</div>
             </div>
           </div>
           <button type="submit" id="login-submit" class="btn btn-sc-primary w-100 py-2 mb-3">
@@ -80,11 +93,14 @@
           </button>
         </form>
 
-        <p class="small text-center text-muted mb-3">
-          New student? <a href="register.html" class="fw-semibold">Create a student account</a>
-        </p>
+        <div class="small text-center text-muted mb-3">
+          Register as:
+          <a href="register.html?role=student" class="fw-semibold">Student</a> &bull;
+          <a href="register.html?role=faculty" class="fw-semibold">Faculty</a> &bull;
+          <a href="register.html?role=admin" class="fw-semibold">Admin</a>
+        </div>
         <div class="text-center small text-muted border-top pt-3">
-          Need help? <a href="tel:+913325822865">+91 33 2582 2865</a> &bull;
+          Need account access? <a href="tel:+913325822865">+91 33 2582 2865</a> &bull;
           <a href="mailto:support@smartcampus-jis.ac.in">support@smartcampus-jis.ac.in</a>
         </div>
       </div>
@@ -97,6 +113,8 @@
   <script src="js/common.js"></script>
   <script src="js/auth.js"></script>
   <script>
+    const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
     const reason = SC_COMMON.getParam('reason');
     if (reason === 'session_expired') {
       SC_COMMON.showInlineAlert('login-alert', 'Your session expired. Please sign in again.', 'info');
@@ -104,44 +122,70 @@
       SC_COMMON.showInlineAlert('login-alert', 'You have been signed out safely.', 'success');
     }
 
+    const emailEl = document.getElementById('email');
+    const passEl = document.getElementById('password');
+    const toggleBtn = document.getElementById('toggle-pass');
+    const submitBtn = document.getElementById('login-submit');
+    const alertBox = document.getElementById('login-alert');
+
     document.querySelectorAll('.fill-demo').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.getElementById('email').value = btn.dataset.email;
-        document.getElementById('password').value = btn.dataset.pass;
+        emailEl.value = btn.dataset.email;
+        passEl.value = btn.dataset.pass;
+        emailEl.classList.remove('is-invalid');
+        passEl.classList.remove('is-invalid');
+        alertBox.innerHTML = '';
       });
     });
 
-    document.getElementById('toggle-pass').addEventListener('click', () => {
-      const inp = document.getElementById('password');
-      const icon = document.querySelector('#toggle-pass i');
-      const show = inp.type === 'password';
-      inp.type = show ? 'text' : 'password';
-      icon.className = show ? 'bi bi-eye-slash' : 'bi bi-eye';
+    emailEl.addEventListener('input', () => emailEl.classList.remove('is-invalid'));
+    passEl.addEventListener('input', () => passEl.classList.remove('is-invalid'));
+
+    toggleBtn.addEventListener('click', () => {
+      const show = passEl.type === 'password';
+      passEl.type = show ? 'text' : 'password';
+      toggleBtn.setAttribute('aria-pressed', show ? 'true' : 'false');
+      toggleBtn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+      toggleBtn.querySelector('i').className = show ? 'bi bi-eye-slash' : 'bi bi-eye';
     });
 
     document.getElementById('login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const email = document.getElementById('email').value.trim();
-      const password = document.getElementById('password').value;
-      const btn = document.getElementById('login-submit');
-      if (!email || !password) {
-        SC_COMMON.showInlineAlert('login-alert', 'Please enter both your email address and password.', 'danger');
+      alertBox.innerHTML = '';
+
+      const email = emailEl.value.trim().toLowerCase();
+      const password = passEl.value;
+      emailEl.value = email;
+
+      let valid = true;
+      if (!email || !EMAIL_REGEX.test(email)) {
+        emailEl.classList.add('is-invalid');
+        document.getElementById('email-error').textContent = 'Please enter a valid email address.';
+        valid = false;
+      }
+      if (!password) {
+        passEl.classList.add('is-invalid');
+        document.getElementById('password-error').textContent = 'Please enter your password.';
+        valid = false;
+      }
+      if (!valid) {
         return;
       }
 
-      btn.disabled = true;
-      btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Signing in...';
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Signing in...';
+
       try {
         const res = await SC_API.post('/auth/login', { email, password }, { skipAuthRedirect: true });
         SC_AUTH.setSession(res.access_token, res.user);
         SC_COMMON.toast(`Welcome back, ${res.user.full_name}!`, 'success');
         setTimeout(() => {
           window.location.href = SC_AUTH.dashboardPathForRole(res.user.role);
-        }, 300);
+        }, 250);
       } catch (err) {
         SC_COMMON.showInlineAlert('login-alert', err.message, 'danger');
-        btn.disabled = false;
-        btn.textContent = 'Sign In';
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span class="btn-text">Sign In</span>';
       }
     });
   </script>

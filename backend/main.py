@@ -74,6 +74,30 @@ def _seed_database(db: Session) -> None:
             hod_name="Dr. Debasish Ghosh",
             description="Department of Civil Engineering focused on structural design and sustainable infrastructure.",
         ),
+        Department(
+            name="Electrical Engineering",
+            code="EE",
+            hod_name=None,
+            description="Department of Electrical Engineering covering power systems, machines, and control engineering.",
+        ),
+        Department(
+            name="Computer Science & AIML",
+            code="CSE-AIML",
+            hod_name=None,
+            description="Department of Computer Science & Engineering specializing in Artificial Intelligence and Machine Learning.",
+        ),
+        Department(
+            name="Computer Science and Technology",
+            code="CST",
+            hod_name=None,
+            description="Department of Computer Science and Technology focusing on computing fundamentals and software systems.",
+        ),
+        Department(
+            name="Biomedical Engineering",
+            code="BME",
+            hod_name=None,
+            description="Department of Biomedical Engineering bridging engineering principles with healthcare and medical technology.",
+        ),
     ]
     db.add_all(depts)
     db.flush()

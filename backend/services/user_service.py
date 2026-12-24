@@ -4,6 +4,8 @@ from __future__ import annotations
 from typing import Dict, Any
 
 from fastapi import HTTPException, status
+from sqlalchemy import func
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from backend.models.department import Department
@@ -63,15 +65,15 @@ def update_own_profile(db: Session, user: User, payload: UserProfileUpdate) -> U
 
 
 def admin_create_user(db: Session, payload: AdminUserCreate) -> User:
-    email_norm = payload.email.strip().lower()
-    if db.query(User).filter(User.email == email_norm).first():
+    email_norm = str(payload.email).strip().lower()
+    if db.query(User).filter(func.lower(User.email) == email_norm).first():
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
             detail="An account with this email already exists.",
         )
     if payload.roll_number:
         roll_clean = payload.roll_number.strip().upper()
-        if db.query(User).filter(User.roll_number == roll_clean).first():
+        if db.query(User).filter(func.upper(User.roll_number) == roll_clean).first():
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT,
                 detail="A user with this roll number already exists.",
@@ -93,9 +95,16 @@ def admin_create_user(db: Session, payload: AdminUserCreate) -> User:
         designation=payload.designation.strip() if payload.designation else None,
         is_active=True,
     )
-    db.add(user)
-    db.commit()
-    db.refresh(user)
+    try:
+        db.add(user)
+        db.commit()
+        db.refresh(user)
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="An account with this email or roll number already exists.",
+        )
     return user
 
 

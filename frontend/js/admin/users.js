@@ -11,12 +11,31 @@
   if (isAdd) {
     const deptEl = document.getElementById('u-dept');
     await SC_COMMON.loadDepartmentSelect(deptEl, 'Select department');
+    const toggleBtn = document.getElementById('u-toggle-pass');
+    const passInput = document.getElementById('u-password');
+    if (toggleBtn && passInput) {
+      toggleBtn.addEventListener('click', () => {
+        const show = passInput.type === 'password';
+        passInput.type = show ? 'text' : 'password';
+        toggleBtn.setAttribute('aria-pressed', show ? 'true' : 'false');
+        toggleBtn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        toggleBtn.querySelector('i').className = show ? 'bi bi-eye-slash' : 'bi bi-eye';
+      });
+    }
+
     document.getElementById('add-user-form').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const email = document.getElementById('u-email').value.trim().toLowerCase();
+      document.getElementById('u-email').value = email;
+      const submitBtn = document.getElementById('add-user-submit');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Creating...';
+      }
       try {
         await SC_API.post('/users', {
           full_name: document.getElementById('u-name').value.trim(),
-          email: document.getElementById('u-email').value.trim(),
+          email,
           password: document.getElementById('u-password').value,
           role: document.getElementById('u-role').value,
           department_id: deptEl.value ? Number(deptEl.value) : null,
@@ -26,9 +45,13 @@
           phone: document.getElementById('u-phone').value.trim() || null
         });
         SC_COMMON.toast('User account created successfully!', 'success');
-        setTimeout(() => { window.location.href = 'users.html'; }, 400);
+        setTimeout(() => { window.location.href = 'users.html'; }, 350);
       } catch (err) {
         SC_COMMON.showInlineAlert('add-user-alert', err.message, 'danger');
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Create User';
+        }
       }
     });
     return;

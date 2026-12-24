@@ -83,7 +83,8 @@ def check_login_rate_limit(key: str) -> tuple[bool, int]:
     """Return (allowed, retry_after_seconds) for the given client key."""
     now = time.monotonic()
     window = settings.LOGIN_RATE_LIMIT_WINDOW_SECONDS
-    max_attempts = settings.LOGIN_RATE_LIMIT_MAX_ATTEMPTS
+    base_max = settings.LOGIN_RATE_LIMIT_MAX_ATTEMPTS
+    max_attempts = base_max * 3 if key.startswith("ip:") else base_max
     with _rate_lock:
         dq = _login_attempts[key]
         while dq and now - dq[0] > window:
@@ -92,6 +93,12 @@ def check_login_rate_limit(key: str) -> tuple[bool, int]:
             retry_after = max(1, int(window - (now - dq[0])))
             return False, retry_after
         return True, 0
+
+
+def reset_login_rate_limits() -> None:
+    """Clear login rate limit counters (used by automated tests)."""
+    with _rate_lock:
+        _login_attempts.clear()
 
 
 def record_failed_login(key: str) -> None:

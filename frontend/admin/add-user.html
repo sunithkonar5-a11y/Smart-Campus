@@ -19,7 +19,11 @@
     <div class="sc-main-wrap">
       <div id="sc-navbar-slot"></div>
       <main class="sc-content">
-        <a href="users.html" class="btn btn-sc-outline btn-sm mb-3"><i class="bi bi-arrow-left me-1"></i>Back to Users</a>
+        <nav class="sc-breadcrumb" aria-label="Breadcrumb">
+          <a href="users.html"><i class="bi bi-arrow-left" aria-hidden="true"></i>Users</a>
+          <span aria-hidden="true">/</span>
+          <span>Create Account</span>
+        </nav>
         <div class="sc-card sc-form-card">
           <div class="sc-card-header"><h2 class="h6 fw-bold">Create Campus Account</h2></div>
           <div class="sc-card-body">
@@ -28,7 +32,15 @@
               <div class="row g-3">
                 <div class="col-12 col-sm-6"><label for="u-name" class="form-label small fw-semibold">Full Name *</label><input id="u-name" class="form-control" required></div>
                 <div class="col-12 col-sm-6"><label for="u-email" class="form-label small fw-semibold">Email *</label><input type="email" id="u-email" class="form-control" required></div>
-                <div class="col-12 col-sm-6"><label for="u-password" class="form-label small fw-semibold">Password *</label><input type="password" id="u-password" class="form-control" required minlength="6"></div>
+                <div class="col-12 col-sm-6">
+                  <label for="u-password" class="form-label small fw-semibold">Password *</label>
+                  <div class="input-group">
+                    <input type="password" id="u-password" class="form-control" autocomplete="new-password" required minlength="6" maxlength="128" placeholder="Min. 6 characters">
+                    <button class="btn btn-outline-secondary" type="button" id="u-toggle-pass" aria-label="Show password" aria-pressed="false">
+                      <i class="bi bi-eye" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
                 <div class="col-12 col-sm-6">
                   <label for="u-role" class="form-label small fw-semibold">Role *</label>
                   <select id="u-role" class="form-select">
@@ -43,7 +55,7 @@
                 <div class="col-12 col-sm-4"><label for="u-sem" class="form-label small fw-semibold">Semester</label><input type="number" id="u-sem" class="form-control" min="1" max="8"></div>
                 <div class="col-12 col-sm-4"><label for="u-designation" class="form-label small fw-semibold">Designation</label><input id="u-designation" class="form-control"></div>
               </div>
-              <button type="submit" class="btn btn-sc-primary mt-4">Create User</button>
+              <button type="submit" id="add-user-submit" class="btn btn-sc-primary mt-4">Create User</button>
             </form>
           </div>
         </div>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Registration | SmartCampus &mdash; JIS College of Engineering</title>
-  <meta name="description" content="Register your official student account on SmartCampus for JIS College of Engineering.">
+  <title>Register | SmartCampus &mdash; JIS College of Engineering</title>
+  <meta name="description" content="Create your SmartCampus Student, Faculty, or Administrator account using your Gmail or college email address.">
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,78 +18,225 @@
     <div class="sc-auth-card">
       <div class="sc-auth-aside">
         <div>
-          <a href="index.html" class="sc-link-brand text-white mb-4 d-inline-flex">
+          <a href="index.html" class="sc-link-brand text-white mb-3 d-inline-flex">
             <img src="assets/images/logo.svg" alt="SmartCampus logo">
             <span>SmartCampus</span>
           </a>
-          <h2 class="fw-bold mb-3">Join the SmartCampus Student Portal</h2>
-          <p class="small">
-            Create your student account to receive official announcements, check exam schedules,
-            submit complaints, and ask questions to the AI Campus Assistant.
+          <h2 class="fw-bold mb-2">Join SmartCampus</h2>
+          <p class="small mb-0">
+            Select your role to create an account with your name, phone number, password, and
+            any valid email address (including personal Gmail or college email).
           </p>
         </div>
-        <div class="small text-white-50">
-          <i class="bi bi-shield-check me-1 text-info"></i>
-          Public registration creates a Student account only. Faculty and Admin roles are assigned exclusively by college administrators.
+
+        <div class="d-grid gap-3 pt-3 border-top border-white border-opacity-25 small">
+          <div class="d-flex align-items-start gap-2">
+            <i class="bi bi-mortarboard text-info mt-1 flex-shrink-0" aria-hidden="true"></i>
+            <div>
+              <div class="fw-semibold text-white">Student</div>
+              <div class="text-light">View notices, exams, events, submit complaints, and ask the AI assistant.</div>
+            </div>
+          </div>
+          <div class="d-flex align-items-start gap-2">
+            <i class="bi bi-person-badge text-info mt-1 flex-shrink-0" aria-hidden="true"></i>
+            <div>
+              <div class="fw-semibold text-white">Faculty</div>
+              <div class="text-light">Publish academic notices, view events, and manage assigned student complaints.</div>
+            </div>
+          </div>
+          <div class="d-flex align-items-start gap-2">
+            <i class="bi bi-shield-lock text-info mt-1 flex-shrink-0" aria-hidden="true"></i>
+            <div>
+              <div class="fw-semibold text-white">Administrator</div>
+              <div class="text-light">Manage users, departments, notices, events, complaints, and verified campus info.</div>
+            </div>
+          </div>
         </div>
       </div>
 
       <div class="sc-auth-form-pane">
         <div class="d-flex justify-content-between align-items-center mb-3">
-          <h1 class="h4 fw-bold mb-0">Student Registration</h1>
-          <a href="index.html" class="small text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Home</a>
+          <h1 class="h4 fw-bold mb-0" id="reg-heading">Student Registration</h1>
+          <a href="index.html" class="small text-decoration-none"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Home</a>
         </div>
+
+        <ul class="nav nav-pills nav-fill gap-2 mb-3" aria-label="Account role">
+          <li class="nav-item">
+            <button type="button" class="nav-link active" data-role-tab="student">Student</button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="nav-link border" data-role-tab="faculty">Faculty</button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="nav-link border" data-role-tab="admin">Admin</button>
+          </li>
+        </ul>
 
         <div id="register-alert"></div>
 
-        <form id="register-form" novalidate>
+        <!-- Student Registration Form -->
+        <form id="student-register-form" novalidate>
           <div class="row g-3">
             <div class="col-12">
-              <label for="full_name" class="form-label fw-semibold small">Full Name *</label>
-              <input type="text" id="full_name" class="form-control" required minlength="2" maxlength="120" placeholder="Enter your full name">
+              <label for="stu_name" class="form-label fw-semibold small">Full Name *</label>
+              <input type="text" id="stu_name" class="form-control" autocomplete="name" required minlength="2" maxlength="120" placeholder="Enter your full name">
+              <div class="invalid-feedback">Please enter your full name (at least 2 characters).</div>
             </div>
             <div class="col-12">
-              <label for="email" class="form-label fw-semibold small">College Email *</label>
-              <input type="email" id="email" class="form-control" required placeholder="you@jiscollege.ac.in">
+              <label for="stu_email" class="form-label fw-semibold small">Email / Gmail Address *</label>
+              <input type="email" id="stu_email" class="form-control" autocomplete="email" inputmode="email" required placeholder="you@gmail.com or you@jiscollege.ac.in">
+              <div class="invalid-feedback">Please enter a valid email address.</div>
             </div>
             <div class="col-12 col-sm-6">
-              <label for="department_id" class="form-label fw-semibold small">Department</label>
-              <select id="department_id" class="form-select"></select>
+              <label for="stu_phone" class="form-label fw-semibold small">Phone Number</label>
+              <input type="tel" id="stu_phone" class="form-control" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="+91 98XXXXXXXX">
+              <div class="invalid-feedback">Please enter a valid phone number (7–15 digits).</div>
             </div>
             <div class="col-12 col-sm-6">
-              <label for="semester" class="form-label fw-semibold small">Semester</label>
-              <select id="semester" class="form-select">
+              <label for="stu_dept" class="form-label fw-semibold small">Department</label>
+              <select id="stu_dept" class="form-select"></select>
+            </div>
+            <div class="col-12 col-sm-6">
+              <label for="stu_roll" class="form-label fw-semibold small">Roll Number</label>
+              <input type="text" id="stu_roll" class="form-control" maxlength="50" placeholder="JISCE-IT-2026-001">
+            </div>
+            <div class="col-12 col-sm-6">
+              <label for="stu_sem" class="form-label fw-semibold small">Semester</label>
+              <select id="stu_sem" class="form-select">
                 <option value="">Select semester</option>
-                <option value="1">Semester 1</option>
-                <option value="2">Semester 2</option>
-                <option value="3">Semester 3</option>
-                <option value="4">Semester 4</option>
-                <option value="5">Semester 5</option>
-                <option value="6">Semester 6</option>
-                <option value="7">Semester 7</option>
-                <option value="8">Semester 8</option>
+                <option value="1">Semester 1</option><option value="2">Semester 2</option>
+                <option value="3">Semester 3</option><option value="4">Semester 4</option>
+                <option value="5">Semester 5</option><option value="6">Semester 6</option>
+                <option value="7">Semester 7</option><option value="8">Semester 8</option>
               </select>
             </div>
             <div class="col-12 col-sm-6">
-              <label for="roll_number" class="form-label fw-semibold small">Roll Number</label>
-              <input type="text" id="roll_number" class="form-control" maxlength="50" placeholder="JISCE-IT-2026-001">
+              <label for="stu_password" class="form-label fw-semibold small">Password *</label>
+              <div class="input-group">
+                <input type="password" id="stu_password" class="form-control" autocomplete="new-password" required minlength="6" maxlength="128" placeholder="Min. 6 characters">
+                <button class="btn btn-outline-secondary toggle-reg-pass" type="button" data-target="stu_password" aria-label="Show password" aria-pressed="false">
+                  <i class="bi bi-eye" aria-hidden="true"></i>
+                </button>
+                <div class="invalid-feedback">Password must be at least 6 non-space characters.</div>
+              </div>
             </div>
             <div class="col-12 col-sm-6">
-              <label for="phone" class="form-label fw-semibold small">Phone Number</label>
-              <input type="tel" id="phone" class="form-control" maxlength="20" placeholder="+91 98XXXXXXXX">
-            </div>
-            <div class="col-12 col-sm-6">
-              <label for="password" class="form-label fw-semibold small">Password *</label>
-              <input type="password" id="password" class="form-control" required minlength="6" placeholder="Min. 6 characters">
-            </div>
-            <div class="col-12 col-sm-6">
-              <label for="confirm_password" class="form-label fw-semibold small">Confirm Password *</label>
-              <input type="password" id="confirm_password" class="form-control" required minlength="6" placeholder="Re-enter password">
+              <label for="stu_confirm" class="form-label fw-semibold small">Confirm Password *</label>
+              <div class="input-group">
+                <input type="password" id="stu_confirm" class="form-control" autocomplete="new-password" required minlength="6" maxlength="128" placeholder="Re-enter password">
+                <button class="btn btn-outline-secondary toggle-reg-pass" type="button" data-target="stu_confirm" aria-label="Show confirm password" aria-pressed="false">
+                  <i class="bi bi-eye" aria-hidden="true"></i>
+                </button>
+                <div class="invalid-feedback">Passwords do not match.</div>
+              </div>
             </div>
           </div>
-
-          <button type="submit" id="register-submit" class="btn btn-sc-primary w-100 py-2 mt-4 mb-3">
+          <button type="submit" id="stu-submit" class="btn btn-sc-primary w-100 py-2 mt-4 mb-3">
             Create Student Account
+          </button>
+        </form>
+
+        <!-- Faculty Registration Form (direct, no invite code) -->
+        <form id="faculty-register-form" class="d-none" novalidate>
+          <div class="row g-3">
+            <div class="col-12">
+              <label for="fac_name" class="form-label fw-semibold small">Full Name *</label>
+              <input type="text" id="fac_name" class="form-control" autocomplete="name" required minlength="2" maxlength="120" placeholder="Prof. / Dr. Full Name">
+              <div class="invalid-feedback">Please enter your full name (at least 2 characters).</div>
+            </div>
+            <div class="col-12">
+              <label for="fac_email" class="form-label fw-semibold small">Email / Gmail Address *</label>
+              <input type="email" id="fac_email" class="form-control" autocomplete="email" inputmode="email" required placeholder="name@gmail.com or teacher@jiscollege.ac.in">
+              <div class="invalid-feedback">Please enter a valid email address.</div>
+            </div>
+            <div class="col-12 col-sm-6">
+              <label for="fac_phone" class="form-label fw-semibold small">Phone Number</label>
+              <input type="tel" id="fac_phone" class="form-control" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="+91 98XXXXXXXX">
+              <div class="invalid-feedback">Please enter a valid phone number (7–15 digits).</div>
+            </div>
+            <div class="col-12 col-sm-6">
+              <label for="fac_dept" class="form-label fw-semibold small">Department</label>
+              <select id="fac_dept" class="form-select"></select>
+            </div>
+            <div class="col-12">
+              <label for="fac_designation" class="form-label fw-semibold small">Designation</label>
+              <input type="text" id="fac_designation" class="form-control" maxlength="100" placeholder="Assistant Professor">
+            </div>
+            <div class="col-12 col-sm-6">
+              <label for="fac_password" class="form-label fw-semibold small">Password *</label>
+              <div class="input-group">
+                <input type="password" id="fac_password" class="form-control" autocomplete="new-password" required minlength="6" maxlength="128" placeholder="Min. 6 characters">
+                <button class="btn btn-outline-secondary toggle-reg-pass" type="button" data-target="fac_password" aria-label="Show password" aria-pressed="false">
+                  <i class="bi bi-eye" aria-hidden="true"></i>
+                </button>
+                <div class="invalid-feedback">Password must be at least 6 non-space characters.</div>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6">
+              <label for="fac_confirm" class="form-label fw-semibold small">Confirm Password *</label>
+              <div class="input-group">
+                <input type="password" id="fac_confirm" class="form-control" autocomplete="new-password" required minlength="6" maxlength="128" placeholder="Re-enter password">
+                <button class="btn btn-outline-secondary toggle-reg-pass" type="button" data-target="fac_confirm" aria-label="Show confirm password" aria-pressed="false">
+                  <i class="bi bi-eye" aria-hidden="true"></i>
+                </button>
+                <div class="invalid-feedback">Passwords do not match.</div>
+              </div>
+            </div>
+          </div>
+          <button type="submit" id="fac-submit" class="btn btn-sc-primary w-100 py-2 mt-4 mb-3">
+            Create Faculty Account
+          </button>
+        </form>
+
+        <!-- Admin Registration Form (direct, no invite code) -->
+        <form id="admin-register-form" class="d-none" novalidate>
+          <div class="row g-3">
+            <div class="col-12">
+              <label for="adm_name" class="form-label fw-semibold small">Full Name *</label>
+              <input type="text" id="adm_name" class="form-control" autocomplete="name" required minlength="2" maxlength="120" placeholder="Enter administrator full name">
+              <div class="invalid-feedback">Please enter your full name (at least 2 characters).</div>
+            </div>
+            <div class="col-12">
+              <label for="adm_email" class="form-label fw-semibold small">Email / Gmail Address *</label>
+              <input type="email" id="adm_email" class="form-control" autocomplete="email" inputmode="email" required placeholder="admin@gmail.com or admin@jiscollege.ac.in">
+              <div class="invalid-feedback">Please enter a valid email address.</div>
+            </div>
+            <div class="col-12 col-sm-6">
+              <label for="adm_phone" class="form-label fw-semibold small">Phone Number</label>
+              <input type="tel" id="adm_phone" class="form-control" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="+91 98XXXXXXXX">
+              <div class="invalid-feedback">Please enter a valid phone number (7–15 digits).</div>
+            </div>
+            <div class="col-12 col-sm-6">
+              <label for="adm_dept" class="form-label fw-semibold small">Department</label>
+              <select id="adm_dept" class="form-select"></select>
+            </div>
+            <div class="col-12">
+              <label for="adm_designation" class="form-label fw-semibold small">Designation</label>
+              <input type="text" id="adm_designation" class="form-control" maxlength="100" placeholder="Campus Administrator">
+            </div>
+            <div class="col-12 col-sm-6">
+              <label for="adm_password" class="form-label fw-semibold small">Password *</label>
+              <div class="input-group">
+                <input type="password" id="adm_password" class="form-control" autocomplete="new-password" required minlength="6" maxlength="128" placeholder="Min. 6 characters">
+                <button class="btn btn-outline-secondary toggle-reg-pass" type="button" data-target="adm_password" aria-label="Show password" aria-pressed="false">
+                  <i class="bi bi-eye" aria-hidden="true"></i>
+                </button>
+                <div class="invalid-feedback">Password must be at least 6 non-space characters.</div>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6">
+              <label for="adm_confirm" class="form-label fw-semibold small">Confirm Password *</label>
+              <div class="input-group">
+                <input type="password" id="adm_confirm" class="form-control" autocomplete="new-password" required minlength="6" maxlength="128" placeholder="Re-enter password">
+                <button class="btn btn-outline-secondary toggle-reg-pass" type="button" data-target="adm_confirm" aria-label="Show confirm password" aria-pressed="false">
+                  <i class="bi bi-eye" aria-hidden="true"></i>
+                </button>
+                <div class="invalid-feedback">Passwords do not match.</div>
+              </div>
+            </div>
+          </div>
+          <button type="submit" id="adm-submit" class="btn btn-sc-primary w-100 py-2 mt-4 mb-3">
+            Create Administrator Account
           </button>
         </form>
 
@@ -106,56 +253,160 @@
   <script src="js/common.js"></script>
   <script src="js/auth.js"></script>
   <script>
-    SC_COMMON.loadDepartmentSelect(document.getElementById('department_id'), 'Select department');
+    const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-    document.getElementById('register-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const full_name = document.getElementById('full_name').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const deptVal = document.getElementById('department_id').value;
-      const semVal = document.getElementById('semester').value;
-      const roll_number = document.getElementById('roll_number').value.trim() || null;
-      const phone = document.getElementById('phone').value.trim() || null;
-      const password = document.getElementById('password').value;
-      const confirm = document.getElementById('confirm_password').value;
+    SC_COMMON.loadDepartmentSelect(document.getElementById('stu_dept'), 'Select department');
+    SC_COMMON.loadDepartmentSelect(document.getElementById('fac_dept'), 'Select department');
+    SC_COMMON.loadDepartmentSelect(document.getElementById('adm_dept'), 'Select department');
 
-      if (full_name.length < 2 || !email) {
-        SC_COMMON.showInlineAlert('register-alert', 'Please provide your full name and a valid email address.', 'danger');
-        return;
-      }
-      if (password.length < 6) {
-        SC_COMMON.showInlineAlert('register-alert', 'Password must be at least 6 characters long.', 'danger');
-        return;
-      }
-      if (password !== confirm) {
-        SC_COMMON.showInlineAlert('register-alert', 'Passwords do not match.', 'danger');
-        return;
-      }
+    const alertBox = document.getElementById('register-alert');
+    const headingEl = document.getElementById('reg-heading');
+    const forms = {
+      student: document.getElementById('student-register-form'),
+      faculty: document.getElementById('faculty-register-form'),
+      admin: document.getElementById('admin-register-form')
+    };
+    const headings = {
+      student: 'Student Registration',
+      faculty: 'Faculty Registration',
+      admin: 'Administrator Registration'
+    };
+    const tabBtns = document.querySelectorAll('[data-role-tab]');
 
-      const btn = document.getElementById('register-submit');
-      btn.disabled = true;
-      btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Creating account...';
+    const activateRoleTab = (role) => {
+      alertBox.innerHTML = '';
+      const chosen = forms[role] ? role : 'student';
+      tabBtns.forEach((btn) => {
+        const active = btn.dataset.roleTab === chosen;
+        btn.classList.toggle('active', active);
+        btn.classList.toggle('border', !active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      Object.keys(forms).forEach((key) => {
+        forms[key].classList.toggle('d-none', key !== chosen);
+      });
+      headingEl.textContent = headings[chosen];
+    };
 
-      try {
-        const res = await SC_API.post('/auth/register', {
-          full_name,
-          email,
-          password,
-          department_id: deptVal ? Number(deptVal) : null,
-          semester: semVal ? Number(semVal) : null,
-          roll_number,
-          phone
-        }, { skipAuthRedirect: true });
-        SC_AUTH.setSession(res.access_token, res.user);
-        SC_COMMON.toast('Account created successfully!', 'success');
-        setTimeout(() => {
-          window.location.href = SC_AUTH.dashboardPathForRole(res.user.role);
-        }, 400);
-      } catch (err) {
-        SC_COMMON.showInlineAlert('register-alert', err.message, 'danger');
-        btn.disabled = false;
-        btn.textContent = 'Create Student Account';
-      }
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => activateRoleTab(btn.dataset.roleTab));
+    });
+
+    const initialRole = SC_COMMON.getParam('role');
+    if (initialRole && forms[initialRole]) {
+      activateRoleTab(initialRole);
+    }
+
+    document.querySelectorAll('.toggle-reg-pass').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.target);
+        if (!target) return;
+        const show = target.type === 'password';
+        target.type = show ? 'text' : 'password';
+        btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+        btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        btn.querySelector('i').className = show ? 'bi bi-eye-slash' : 'bi bi-eye';
+      });
+    });
+
+    document.querySelectorAll('input').forEach((el) => {
+      el.addEventListener('input', () => el.classList.remove('is-invalid'));
+    });
+
+    const validatePhone = (phoneVal) => {
+      if (!phoneVal) return true;
+      const digits = phoneVal.replace(/\D/g, '');
+      return digits.length >= 7 && digits.length <= 15;
+    };
+
+    const bindRegistrationForm = ({ formEl, prefix, endpoint, btnId, defaultLabel, buildPayload, successMsg }) => {
+      formEl.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        alertBox.innerHTML = '';
+
+        const nameEl = document.getElementById(`${prefix}_name`);
+        const emailEl = document.getElementById(`${prefix}_email`);
+        const phoneEl = document.getElementById(`${prefix}_phone`);
+        const passEl = document.getElementById(`${prefix}_password`);
+        const confirmEl = document.getElementById(`${prefix}_confirm`);
+
+        const full_name = nameEl.value.trim();
+        const email = emailEl.value.trim().toLowerCase();
+        emailEl.value = email;
+        const phone = phoneEl.value.trim() || null;
+        const password = passEl.value;
+        const confirm = confirmEl.value;
+
+        let valid = true;
+        if (full_name.length < 2) { nameEl.classList.add('is-invalid'); valid = false; }
+        if (!email || !EMAIL_REGEX.test(email)) { emailEl.classList.add('is-invalid'); valid = false; }
+        if (!validatePhone(phone)) { phoneEl.classList.add('is-invalid'); valid = false; }
+        if (password.length < 6 || !password.trim()) { passEl.classList.add('is-invalid'); valid = false; }
+        if (password !== confirm) { confirmEl.classList.add('is-invalid'); valid = false; }
+        if (!valid) {
+          SC_COMMON.showInlineAlert('register-alert', 'Please fix the highlighted fields before continuing.', 'danger');
+          return;
+        }
+
+        const btn = document.getElementById(btnId);
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Creating account...';
+
+        try {
+          const payload = buildPayload({ full_name, email, phone, password });
+          const res = await SC_API.post(endpoint, payload, { skipAuthRedirect: true });
+          SC_AUTH.setSession(res.access_token, res.user);
+          SC_COMMON.toast(successMsg, 'success');
+          setTimeout(() => { window.location.href = SC_AUTH.dashboardPathForRole(res.user.role); }, 300);
+        } catch (err) {
+          SC_COMMON.showInlineAlert('register-alert', err.message, 'danger');
+          btn.disabled = false;
+          btn.textContent = defaultLabel;
+        }
+      });
+    };
+
+    bindRegistrationForm({
+      formEl: forms.student,
+      prefix: 'stu',
+      endpoint: '/auth/register',
+      btnId: 'stu-submit',
+      defaultLabel: 'Create Student Account',
+      successMsg: 'Student account created successfully!',
+      buildPayload: (base) => ({
+        ...base,
+        department_id: document.getElementById('stu_dept').value ? Number(document.getElementById('stu_dept').value) : null,
+        semester: document.getElementById('stu_sem').value ? Number(document.getElementById('stu_sem').value) : null,
+        roll_number: document.getElementById('stu_roll').value.trim() || null
+      })
+    });
+
+    bindRegistrationForm({
+      formEl: forms.faculty,
+      prefix: 'fac',
+      endpoint: '/auth/register-faculty',
+      btnId: 'fac-submit',
+      defaultLabel: 'Create Faculty Account',
+      successMsg: 'Faculty account created successfully!',
+      buildPayload: (base) => ({
+        ...base,
+        department_id: document.getElementById('fac_dept').value ? Number(document.getElementById('fac_dept').value) : null,
+        designation: document.getElementById('fac_designation').value.trim() || null
+      })
+    });
+
+    bindRegistrationForm({
+      formEl: forms.admin,
+      prefix: 'adm',
+      endpoint: '/auth/register-admin',
+      btnId: 'adm-submit',
+      defaultLabel: 'Create Administrator Account',
+      successMsg: 'Administrator account created successfully!',
+      buildPayload: (base) => ({
+        ...base,
+        department_id: document.getElementById('adm_dept').value ? Number(document.getElementById('adm_dept').value) : null,
+        designation: document.getElementById('adm_designation').value.trim() || null
+      })
     });
   </script>
 </body>

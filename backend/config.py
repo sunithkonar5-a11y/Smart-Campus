@@ -65,13 +65,17 @@ class Settings:
 
         origins = os.getenv(
             "CORS_ORIGINS",
-            "http://127.0.0.1:8000,http://localhost:8000,http://127.0.0.1:5500,http://localhost:5500",
+            "http://127.0.0.1:8001,http://localhost:8001,http://127.0.0.1:8000,http://localhost:8000,http://127.0.0.1:5500,http://localhost:5500",
         )
         self.CORS_ORIGINS: List[str] = [o.strip() for o in origins.split(",") if o.strip()]
 
         # Groq API settings (stored strictly on the server via backend/.env).
         self.GROQ_API_KEY: str = os.getenv("GROQ_API_KEY", "").strip()
         self.GROQ_MODEL: str = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b").strip()
+
+        # Optional server-side invite code enabling controlled faculty self-registration.
+        # Leave empty to keep faculty creation strictly Admin-only via /api/users.
+        self.FACULTY_INVITE_CODE: str = os.getenv("FACULTY_INVITE_CODE", "").strip()
 
         self.MAX_UPLOAD_SIZE_MB: int = int(os.getenv("MAX_UPLOAD_SIZE_MB", "10"))
         self.MAX_UPLOAD_SIZE_BYTES: int = self.MAX_UPLOAD_SIZE_MB * 1024 * 1024

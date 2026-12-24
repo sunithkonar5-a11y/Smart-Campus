@@ -19,37 +19,20 @@
     <div class="sc-main-wrap">
       <div id="sc-navbar-slot"></div>
       <main class="sc-content">
-        <div class="row g-4">
-          <div class="col-12 col-lg-8">
-            <div class="sc-card">
-              <div class="sc-card-header"><h2 class="h6 fw-bold">Institution Settings</h2></div>
-              <div class="sc-card-body">
-                <div id="settings-alert"></div>
-                <form id="settings-form">
-                  <div class="row g-3">
-                    <div class="col-12 col-sm-8"><label for="set-inst" class="form-label small fw-semibold">Institution Name</label><input id="set-inst" class="form-control"></div>
-                    <div class="col-12 col-sm-4"><label for="set-year" class="form-label small fw-semibold">Academic Year</label><input id="set-year" class="form-control"></div>
-                    <div class="col-12 col-sm-6"><label for="set-email" class="form-label small fw-semibold">Support Email</label><input type="email" id="set-email" class="form-control"></div>
-                    <div class="col-12 col-sm-6"><label for="set-phone" class="form-label small fw-semibold">Support Phone</label><input id="set-phone" class="form-control"></div>
-                    <div class="col-12"><label for="set-address" class="form-label small fw-semibold">Campus Address</label><input id="set-address" class="form-control"></div>
-                  </div>
-                  <button type="submit" class="btn btn-sc-primary mt-4">Save Settings</button>
-                </form>
+        <div class="sc-card sc-form-card">
+          <div class="sc-card-header"><h2 class="h6 fw-bold">Institution Settings</h2></div>
+          <div class="sc-card-body">
+            <div id="settings-alert"></div>
+            <form id="settings-form">
+              <div class="row g-3">
+                <div class="col-12 col-sm-8"><label for="set-inst" class="form-label small fw-semibold">Institution Name</label><input id="set-inst" class="form-control"></div>
+                <div class="col-12 col-sm-4"><label for="set-year" class="form-label small fw-semibold">Academic Year</label><input id="set-year" class="form-control"></div>
+                <div class="col-12 col-sm-6"><label for="set-email" class="form-label small fw-semibold">Support Email</label><input type="email" id="set-email" class="form-control"></div>
+                <div class="col-12 col-sm-6"><label for="set-phone" class="form-label small fw-semibold">Support Phone</label><input id="set-phone" class="form-control"></div>
+                <div class="col-12"><label for="set-address" class="form-label small fw-semibold">Campus Address</label><input id="set-address" class="form-control"></div>
               </div>
-            </div>
-          </div>
-          <div class="col-12 col-lg-4">
-            <div class="sc-card">
-              <div class="sc-card-header"><h2 class="h6 fw-bold">Runtime Status</h2></div>
-              <div class="sc-card-body d-grid gap-3 small">
-                <div><div class="text-muted">Database Engine</div><div class="fw-bold" id="set-db">-</div></div>
-                <div><div class="text-muted">AI Model</div><div class="fw-bold" id="set-ai-model">-</div></div>
-                <div><div class="text-muted">Groq Integration</div><div id="set-ai-status">-</div></div>
-                <div class="text-muted border-top pt-2">
-                  Set <code>GROQ_API_KEY</code> in <code>backend/.env</code> to enable live Groq responses. API keys are never exposed to the browser.
-                </div>
-              </div>
-            </div>
+              <button type="submit" class="btn btn-sc-primary mt-4">Save Settings</button>
+            </form>
           </div>
         </div>
       </main>
